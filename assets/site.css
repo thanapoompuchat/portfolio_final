@@ -1110,3 +1110,6 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   .about .me h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.01em; }
   .about .me p { margin-top: 16px; }
 }
+@media (max-width: 860px) {
+  .about .me ul { display: grid; grid-column: 1 / -1; margin-top: 16px; gap: 6px; }
+}
