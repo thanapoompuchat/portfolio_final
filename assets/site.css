@@ -1192,17 +1192,18 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .pm-fg { position: absolute; height: auto; pointer-events: none; z-index: 2; }
 .pm figcaption, .scr figcaption { margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center; }
 .pm figcaption a, .scr figcaption a { color: var(--fg); }
-.scr-strip { display: grid; grid-template-columns: 1fr 1fr 1fr .5fr; gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.scr-strip { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3.4vw, 48px) clamp(20px, 3vw, 40px); align-items: start; }
 .scr { margin: 0; }
-.scr-win { aspect-ratio: 4/3; overflow: hidden; border-radius: 12px; background: #fff; container-type: size;
+.scr-win { aspect-ratio: 16/10; overflow: hidden; border-radius: 12px; background: #fff; container-type: size;
   box-shadow: 0 0 0 1px var(--line), 0 24px 48px -30px rgba(0,0,0,.6); }
+.scr-m { width: 30.4%; justify-self: center; }
 .scr-m .scr-win { aspect-ratio: 9/18.5; border-radius: 18px; }
 .scr-win img { display: block; width: 100%; height: auto; transition: transform 11.5s cubic-bezier(.45,.05,.4,1); }
 .scr:hover .scr-win img { transform: translateY(calc(-100% + 100cqh)); }
 @media (max-width: 860px) {
   .pm-box { border-radius: 14px; aspect-ratio: 16/11; }
-  .pm-bg { width: 150%; max-width: none; margin: -12.5% 0 0 -25%; }
-  .scr-strip { grid-template-columns: 1fr 1fr; }
-  .scr-m { grid-column: 1 / -1; width: 46%; justify-self: center; }
+  .pm-bg { width: 125%; max-width: none; margin: -4.6875% 0 0 -12.5%; }
+  .scr-strip { grid-template-columns: 1fr; }
+  .scr-m { width: 58%; }
 }
 @media (prefers-reduced-motion: reduce) { .pm-scr img, .scr-win img { transition: none; } }
