@@ -1148,3 +1148,14 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .metrics th small { display: block; font-weight: 400; font-size: 11px; opacity: .7; text-transform: none; letter-spacing: 0; margin-top: 2px; }
 .lp-row { align-items: start; }
 .lp-lid, .ph-body { box-shadow: 0 0 0 1px #34343c, 0 30px 60px -28px rgba(0,0,0,.45); }
+/* Ownership v2: one panel, tucked under the overview */
+.slide.ie-tldr:has(+ .own) { padding-bottom: 0; }
+.slide.own { padding-top: 36px; padding-bottom: clamp(40px, 6vw, 72px); }
+.own .wrap { }
+.own .ie-tldr-grid { border-top: 0; padding: 22px 26px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; gap: 24px 32px; }
+.own .own-h { margin-bottom: 12px; color: var(--muted); }
+.own ul { margin: 0; padding-left: 16px; }
+.own li { font-size: 14.5px; line-height: 1.5; margin: 3px 0; }
+.slide.own { border-top: 0 !important; }
+.slide.own::before { display: none; }
+.slide.ie-tldr:has(+ .own) { border-bottom: 0; }
