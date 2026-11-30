@@ -1092,3 +1092,16 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .me li.soc { display: flex; gap: 18px; }
 .me li.soc a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); }
 .me li.soc a:hover { text-decoration-color: currentColor; }
+/* About v2: compact left column, balanced with the right */
+@media (min-width: 861px) {
+  .about .me { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 20px; align-items: center; align-content: start; }
+  .about .me img { width: 112px; max-width: none; margin: 0; border-radius: 18px; }
+  .about .me h2 { margin: 0; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.12; }
+  .about .me p, .about .me .skills, .about .me ul { grid-column: 1 / -1; }
+  .about .me p { margin: 22px 0 18px; }
+  .about .me ul { margin-top: 4px; }
+}
+@media (min-width: 861px) {
+  .about .me { grid-template-columns: minmax(0, 1fr); }
+  .about .me img { width: 96px; border-radius: 16px; margin-bottom: 22px; }
+}
