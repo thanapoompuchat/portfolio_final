@@ -219,3 +219,46 @@
     if (window.ResizeObserver) { var ro = new ResizeObserver(run); fits.forEach(function (f) { ro.observe(f); }); }
   })();
 })();
+
+// Photo mockups: lay the live screenshot over the photo's screen in perspective, so it can scroll on hover.
+(function () {
+  var figs = document.querySelectorAll('.pm[data-quad]');
+  if (!figs.length) return;
+  // homography from the rectangle (0,0)-(w,h) to quad p[0..3] (TL, TR, BR, BL), as a CSS matrix3d
+  function matrix(w, h, p) {
+    var src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], i, j, k;
+    for (i = 0; i < 4; i++) {
+      var x = src[i][0], y = src[i][1], u = p[i][0], v = p[i][1];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u]);
+      A.push([0, 0, 0, x, y, 1, -v * x, -v * y, v]);
+    }
+    for (i = 0; i < 8; i++) { // Gaussian elimination with partial pivoting
+      var m = i;
+      for (j = i + 1; j < 8; j++) if (Math.abs(A[j][i]) > Math.abs(A[m][i])) m = j;
+      var t = A[i]; A[i] = A[m]; A[m] = t;
+      for (j = 0; j < 8; j++) if (j !== i) {
+        var f = A[j][i] / A[i][i];
+        for (k = i; k < 9; k++) A[j][k] -= f * A[i][k];
+      }
+    }
+    var H = []; for (i = 0; i < 8; i++) H.push(A[i][8] / A[i][i]);
+    return 'matrix3d(' + [H[0], H[3], 0, H[6], H[1], H[4], 0, H[7], 0, 0, 1, 0, H[2], H[5], 0, 1].join(',') + ')';
+  }
+  figs.forEach(function (fig) {
+    var box = fig.querySelector('.pm-box'), scr = fig.querySelector('.pm-scr'), bg = fig.querySelector('.pm-bg');
+    var fg = Array.prototype.slice.call(fig.querySelectorAll('.pm-fg'));
+    var q = fig.getAttribute('data-quad').trim().split(/\s+/).map(Number);
+    var sw = +fig.getAttribute('data-sw'), sh = +fig.getAttribute('data-sh');
+    scr.style.width = sw + 'px'; scr.style.height = sh + 'px';
+    function fit() {
+      // quad is in fractions of the photo, which may be cropped by the box on small screens
+      var W = bg.offsetWidth, H = bg.offsetHeight, X = bg.offsetLeft, Y = bg.offsetTop; if (!W || !H) return;
+      var p = [[X + q[0] * W, Y + q[1] * H], [X + q[2] * W, Y + q[3] * H], [X + q[4] * W, Y + q[5] * H], [X + q[6] * W, Y + q[7] * H]];
+      fg.forEach(function (el) { el.style.left = (X + el.dataset.x * W) + 'px'; el.style.top = (Y + el.dataset.y * H) + 'px'; el.style.width = (el.dataset.w * W) + 'px'; });
+      scr.style.transform = matrix(sw, sh, p);
+      fig.classList.add('on');
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box); else window.addEventListener('resize', fit);
+    fit();
+  });
+})();
