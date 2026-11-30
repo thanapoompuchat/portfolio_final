@@ -1181,12 +1181,14 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .pm-box { position: relative; overflow: hidden; border-radius: 22px; background: #08070b; isolation: isolate;
   box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 40px 80px -40px rgba(0,0,0,.7); }
 .pm-bg { display: block; width: 100%; height: auto; }
-.pm-scr { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: #fff; container-type: size; visibility: hidden; }
-.pm.on .pm-scr { visibility: visible; }
-.pm-scr img { display: block; width: 100%; height: auto; transform: translateY(0); transition: transform 11.5s cubic-bezier(.45,.05,.4,1); }
-.pm:hover .pm-scr img { transform: translateY(calc(-100% + 100cqh)); }
+.pm-scr { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: auto; scrollbar-color: rgba(0,0,0,.35) transparent; background: #fff; container-type: size; visibility: hidden; }
+.pm.on .pm-scr, .pm.on .pm-glass { visibility: visible; }
+.pm-scr img { display: block; width: 100%; height: auto; }
+.pm-scr::-webkit-scrollbar { width: 14px; }
+.pm-scr::-webkit-scrollbar-thumb { background: rgba(0,0,0,.3); border-radius: 8px; border: 3px solid transparent; background-clip: padding-box; }
+.pm-scr:focus-visible, .scr-win:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* glass: soft diagonal sheen and a darker rim under the bezel, matching the baked photo */
-.pm-scr::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+.pm-glass { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; visibility: hidden; z-index: 1;
   background: linear-gradient(104deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.07) 26%, transparent 40%);
   box-shadow: inset 0 0 0 3px rgba(0,0,0,.28), inset 0 0 24px rgba(0,0,0,.08); }
 .pm-fg { position: absolute; height: auto; pointer-events: none; z-index: 2; }
@@ -1194,16 +1196,14 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .pm figcaption a, .scr figcaption a { color: var(--fg); }
 .scr-strip { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3.4vw, 48px) clamp(20px, 3vw, 40px); align-items: start; }
 .scr { margin: 0; }
-.scr-win { aspect-ratio: 16/10; overflow: hidden; border-radius: 12px; background: #fff; container-type: size;
+.scr-win { aspect-ratio: 16/10; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.3) transparent; border-radius: 12px; background: #fff; container-type: size;
   box-shadow: 0 0 0 1px var(--line), 0 24px 48px -30px rgba(0,0,0,.6); }
 .scr-m { width: 30.4%; justify-self: center; }
 .scr-m .scr-win { aspect-ratio: 9/18.5; border-radius: 18px; }
-.scr-win img { display: block; width: 100%; height: auto; transition: transform 11.5s cubic-bezier(.45,.05,.4,1); }
-.scr:hover .scr-win img { transform: translateY(calc(-100% + 100cqh)); }
+.scr-win img { display: block; width: 100%; height: auto; }
 @media (max-width: 860px) {
-  .pm-box { border-radius: 14px; aspect-ratio: 16/11; }
-  .pm-bg { width: 125%; max-width: none; margin: -4.6875% 0 0 -12.5%; }
+  .pm-box { border-radius: 14px; }
   .scr-strip { grid-template-columns: 1fr; }
   .scr-m { width: 58%; }
 }
-@media (prefers-reduced-motion: reduce) { .pm-scr img, .scr-win img { transition: none; } }
+

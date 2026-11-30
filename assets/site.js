@@ -220,7 +220,7 @@
   })();
 })();
 
-// Photo mockups: lay the live screenshot over the photo's screen in perspective, so it can scroll on hover.
+// Photo mockups: lay the live screenshot over the photo's screen in perspective, so visitors can scroll it.
 (function () {
   var figs = document.querySelectorAll('.pm[data-quad]');
   if (!figs.length) return;
@@ -249,13 +249,14 @@
     var fg = Array.prototype.slice.call(fig.querySelectorAll('.pm-fg'));
     var q = fig.getAttribute('data-quad').trim().split(/\s+/).map(Number);
     var sw = +fig.getAttribute('data-sw'), sh = +fig.getAttribute('data-sh');
-    scr.style.width = sw + 'px'; scr.style.height = sh + 'px';
+    var glass = document.createElement('div'); glass.className = 'pm-glass'; scr.parentNode.insertBefore(glass, scr.nextSibling);
+    [scr, glass].forEach(function (el) { el.style.width = sw + 'px'; el.style.height = sh + 'px'; });
     function fit() {
       // quad is in fractions of the photo, which may be cropped by the box on small screens
       var W = bg.offsetWidth, H = bg.offsetHeight, X = bg.offsetLeft, Y = bg.offsetTop; if (!W || !H) return;
       var p = [[X + q[0] * W, Y + q[1] * H], [X + q[2] * W, Y + q[3] * H], [X + q[4] * W, Y + q[5] * H], [X + q[6] * W, Y + q[7] * H]];
       fg.forEach(function (el) { el.style.left = (X + el.dataset.x * W) + 'px'; el.style.top = (Y + el.dataset.y * H) + 'px'; el.style.width = (el.dataset.w * W) + 'px'; });
-      scr.style.transform = matrix(sw, sh, p);
+      scr.style.transform = glass.style.transform = matrix(sw, sh, p);
       fig.classList.add('on');
     }
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box); else window.addEventListener('resize', fit);
