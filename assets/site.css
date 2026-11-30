@@ -1088,3 +1088,7 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .cm-pf-f { display: flex; align-items: center; justify-content: center; height: 400px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; cursor: zoom-in; }
 .cm-pf2 .cm-pf-f img { max-width: 100%; max-height: 100%; width: auto; height: auto; border: 0; border-radius: 4px; object-fit: contain; object-position: center; }
 @media (max-width: 860px) { .cm-pf-f { height: 300px; padding: 12px; } }
+/* About: social links */
+.me li.soc { display: flex; gap: 18px; }
+.me li.soc a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.35); }
+.me li.soc a:hover { text-decoration-color: currentColor; }
