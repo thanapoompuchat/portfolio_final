@@ -5,7 +5,6 @@ Static site, no build step. Open `index.html` or deploy the folder to any static
 - `index.html` — home: featured cases (IEAT, Centralize) + selected work
 - `work/*.html` — one case study per project, each with its own accent colour
 - `assets/site.css`, `assets/site.js` — shared styles and behaviour
-- `classic.html` — the previous portfolio, kept as-is
 
 ## Images still to export from Figma (PNG @2x)
 
