@@ -1105,3 +1105,8 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   .about .me { grid-template-columns: minmax(0, 1fr); }
   .about .me img { width: 96px; border-radius: 16px; margin-bottom: 22px; }
 }
+@media (min-width: 861px) {
+  .about .me img { width: 168px; border-radius: 20px; }
+  .about .me h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.01em; }
+  .about .me p { margin-top: 16px; }
+}
