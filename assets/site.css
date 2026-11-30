@@ -1159,3 +1159,16 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .slide.own { border-top: 0 !important; }
 .slide.own::before { display: none; }
 .slide.ie-tldr:has(+ .own) { border-bottom: 0; }
+/* Key screens v2: two per row, zoomed into the content column */
+.lp-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; align-items: start; margin-top: 72px; }
+.lp-row2b { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.lp-row2b .ph { width: min(260px, 60%); justify-self: center; }
+.lp-zoom .lp-scr { aspect-ratio: 4/3; }
+.lp-zoom .lp-scr img { width: 128%; margin-left: -14%; }
+@media (max-width: 860px) {
+  .lp-row2, .lp-row2b { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 48px; }
+  .lp-row2b .ph { width: 200px; }
+}
+.lp-zoom .lp-scr img { max-width: none; width: 128%; margin-left: -14%; }
+.lp-row2 .lp { padding: 0 3%; }
+.lp-zoom .lp-scr img { width: 100%; margin-left: 0; }
