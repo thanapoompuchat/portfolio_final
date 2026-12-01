@@ -1248,7 +1248,7 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 /* Device duo: laptop + phone on a studio backdrop (IEAT final UI) */
 .dvc { margin: 0; }
 .dvc-stage { container-type: inline-size; position: relative; border-radius: 22px; overflow: hidden;
-  padding: 7cqw 10cqw 8.5cqw 6cqw;
+  padding: 7% 10% 8.5% 6%;
   background: radial-gradient(120% 90% at 45% 30%, #f6f5f9 0%, #e9e7ef 55%, #d9d6e2 100%); }
 .dvc-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%;
   background: linear-gradient(to bottom, transparent, rgba(60,50,90,.06)); pointer-events: none; }
@@ -1274,3 +1274,8 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .dvc figcaption a { color: var(--fg); }
 @media (max-width: 700px) { .dvc-stage { border-radius: 14px; } }
 @media (min-width: 761px) { .scr-strip-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dvc-solo { padding: 9% 13% 11%; border-radius: 16px; }
+.dvc-solo .dvc-lid { border-radius: 2.2cqw 2.2cqw .6cqw .6cqw; padding: 1.5cqw 1.5cqw 2.1cqw; }
+.dvc-solo .dvc-base { height: 2cqw; }
+.dvc-solo .dvc-base::before { height: .8cqw; }
+.dvc-solo .dvc-lid::before { top: .55cqw; width: .6cqw; height: .6cqw; }
