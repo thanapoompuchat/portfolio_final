@@ -1208,8 +1208,7 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 }
 
 
-/* ---- Case study cover: mockup image first, above the title ---- */
-.hero.cs-top { padding: clamp(20px, 3vw, 40px) 0 clamp(32px, 5vw, 56px); }
-.cs-cover { margin: 0 0 clamp(40px, 6vw, 80px); border-radius: 22px; overflow: hidden; background: #f3f3f4; }
-.cs-cover img { display: block; width: 100%; height: auto; }
-@media (max-width: 860px) { .cs-cover { border-radius: 14px; } }
+/* ---- Case study cover: full-bleed mockup under the project title ---- */
+.hero.cs-top { padding-bottom: 0; }
+.cs-bleed { margin: clamp(40px, 6vw, 72px) 0 0; width: 100%; background: #f3f3f4; }
+.cs-bleed img { display: block; width: 100%; height: auto; }
