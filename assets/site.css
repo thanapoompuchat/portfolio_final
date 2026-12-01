@@ -1211,4 +1211,4 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 /* ---- Case study cover: full-bleed mockup under the project title ---- */
 .hero.cs-top { padding-bottom: 0; }
 .cs-bleed { margin: clamp(40px, 6vw, 72px) 0 0; width: 100%; background: #f3f3f4; }
-.cs-bleed img { display: block; width: 100%; height: auto; }
+.cs-bleed img { display: block; width: 100%; height: clamp(300px, 46vw, 660px); object-fit: cover; object-position: right 35%; }
