@@ -263,3 +263,13 @@
     fit();
   });
 })();
+
+/* drag to scroll sideways (e.g. the IEAT sitemap) */
+(function () {
+  document.querySelectorAll('[data-drag]').forEach(function (el) {
+    var x0 = 0, s0 = 0, down = false;
+    el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = el.scrollLeft; el.classList.add('drag'); el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', function (e) { if (down) el.scrollLeft = s0 - (e.clientX - x0); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { down = false; el.classList.remove('drag'); }); });
+  });
+})();
