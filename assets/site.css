@@ -1398,3 +1398,13 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .ian-pill { border-radius: 2.2cqw; }
 .ian.key { background: #1f1c27; }
 .ian-pill.key { background: #19171f; }
+/* readability pass */
+.iamap { width: min(1440px, calc(100vw - 32px)); margin-left: calc(50% - min(720px, 50vw - 16px)); }
+.iamap-in { min-width: 1100px; }
+.iamap-in path { stroke: #5d5670; stroke-width: 1.4; }
+.ian { font-size: max(1.02cqw, 11.5px); line-height: 1.32; color: #f4f2f7; background: #24212d; border-color: #4a4458; padding: 0 .6cqw; }
+.ian small { font-size: .78em; color: #a39db3; }
+.ian-pill { background: #1b1922; color: #dcd8e4; border-color: #3f3a4c; }
+.ian-tab { font-size: max(1.08cqw, 12px); }
+.iamap figcaption, .ia-legend { font-size: 13.5px; }
+.ian-tab, .ian-dia { background: none; border: 0; }
