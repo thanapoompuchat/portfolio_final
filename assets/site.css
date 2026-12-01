@@ -1319,3 +1319,47 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   .ia-points { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) { .ia-points { grid-template-columns: 1fr; } }
+
+/* IEAT IA board: the new sitemap rebuilt as a readable, role-filterable map */
+.ia-board { --r1: #0284c7; --r2: #ec4899; --r3: #f59e0b; --r4: #6366f1; --r5: #10b981; --r6: #ef4444;
+  margin-top: clamp(36px, 5vw, 64px); background: #1e1e1e; color: #f2f0f5; border-radius: 16px; padding: clamp(18px, 3vw, 40px); }
+.ia-board i.r1 { background: var(--r1); } .ia-board i.r2 { background: var(--r2); } .ia-board i.r3 { background: var(--r3); }
+.ia-board i.r4 { background: var(--r4); } .ia-board i.r5 { background: var(--r5); } .ia-board i.r6 { background: var(--r6); }
+.ia-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(20px, 3vw, 32px); }
+.ia-chip { font: inherit; font-size: 13px; color: #cfcbd6; background: transparent; border: 1px solid #3a3940; border-radius: 999px; padding: 7px 14px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.ia-chip i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.ia-chip:hover { border-color: #6b6873; color: #fff; }
+.ia-chip.on { background: #f2f0f5; color: #141318; border-color: #f2f0f5; }
+.ia-lvl { border-top: 1px solid #333238; padding: 16px 0 20px; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; }
+.ia-tag { font-family: var(--mono, ui-monospace, monospace); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #8d8996; padding-top: 9px; }
+.ia-board ul { list-style: none; margin: 0; padding: 0; }
+.ia-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ia-i { position: relative; background: #29282d; border: 1px solid #36353b; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; line-height: 1.4; transition: opacity .25s, border-color .25s, background .25s; }
+.ia-i > span { display: block; }
+.ia-i em { display: flex; gap: 4px; margin-top: 6px; }
+.ia-i em i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+.ia-tl { flex-basis: 100%; order: 9; background: #2c2338; border-color: #4b316e; }
+.ia-tl > span::after { content: " · 6 shortcuts under the hero"; color: #a99bbd; font-size: 12px; }
+.ia-sub { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 10px !important; }
+.ia-sub .ia-i { background: #1e1e1e; font-size: 12.5px; }
+.ia-menus { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ia-menu { background: #232227; border-radius: 12px; padding: 14px; transition: opacity .25s; }
+.ia-mh { margin-bottom: 12px; }
+.ia-mh b { display: block; font-size: 16px; margin-top: 4px; }
+.ia-mh small { display: block; font-size: 12px; color: #8d8996; margin-top: 2px; }
+.ia-menu ul { display: grid; gap: 6px; }
+.ia-l3 { margin-top: 6px; padding-left: 10px; border-left: 1px solid #45434c; display: grid; gap: 2px; }
+.ia-l3 small { font-size: 11.5px; color: #9a96a3; line-height: 1.45; }
+.ia-note { margin: 4px 0 0; font-size: 13px; color: #8d8996; }
+.ia-note a { color: #f2f0f5; }
+/* role focus */
+.ia-board[data-on] .ia-i { opacity: .28; }
+.ia-board[data-on] .ia-i.hit { opacity: 1; border-color: var(--rc); background: color-mix(in srgb, var(--rc) 16%, #1e1e1e); }
+.ia-board[data-on] .ia-menu.dim { opacity: .45; }
+@media (max-width: 1000px) { .ia-menus { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ia-sub { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .ia-lvl { grid-template-columns: 1fr; gap: 10px; }
+  .ia-tag { padding-top: 0; }
+  .ia-menus { grid-template-columns: 1fr; }
+  .ia-sub { grid-template-columns: 1fr 1fr; }
+}

@@ -273,3 +273,17 @@
     ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { down = false; el.classList.remove('drag'); }); });
   });
 })();
+
+/* IEAT IA board: highlight the pages for one role */
+(function () {
+  document.querySelectorAll('.ia-board').forEach(function (b) {
+    var chips = b.querySelectorAll('.ia-chip');
+    function set(role) {
+      chips.forEach(function (c) { c.classList.toggle('on', c.dataset.role === role); });
+      if (!role) b.removeAttribute('data-on'); else { b.setAttribute('data-on', role); b.style.setProperty('--rc', 'var(--r' + role + ')'); }
+      b.querySelectorAll('.ia-i').forEach(function (i) { i.classList.toggle('hit', !!role && (' ' + (i.dataset.r || '') + ' ').indexOf(' ' + role + ' ') > -1); });
+      b.querySelectorAll('.ia-menu').forEach(function (m) { m.classList.toggle('dim', !!role && !m.querySelector('.ia-i.hit')); });
+    }
+    chips.forEach(function (c) { c.addEventListener('click', function () { set(c.classList.contains('on') && c.dataset.role ? '' : c.dataset.role); }); });
+  });
+})();
