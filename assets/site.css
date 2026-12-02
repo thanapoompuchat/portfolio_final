@@ -1637,10 +1637,10 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .ie-end-t p { margin: 16px auto 0; max-width: 520px; color: #5b5866; font-size: 15px; }
 .ie-end-img { --p: 0; --rx: 0deg; --ry: 0deg; margin: clamp(-10px, -1vw, 0px) auto 0; max-width: 1180px; padding-bottom: clamp(24px, 4vw, 56px); perspective: 1600px; }
 .ie-end-tilt { position: relative; transform: translateY(calc((1 - var(--p)) * 80px)) rotateX(calc((1 - var(--p)) * 22deg + var(--rx))) rotateY(var(--ry)) scale(calc(.9 + var(--p) * .1)); transform-origin: 50% 100%; transition: transform .25s ease-out; will-change: transform; }
-.ie-glow { position: absolute; inset: 18% 14% 8%; border-radius: 50%; background: conic-gradient(from var(--a, 0deg), #753BBD, #DC6B2F, #00965E, #753BBD); filter: blur(70px); opacity: calc(var(--p) * .35); animation: ie-spin 14s linear infinite; z-index: 0; }
+.ie-glow { position: absolute; inset: 18% 14% 8%; border-radius: 50%; background: conic-gradient(from var(--ie-a, 0deg), #753BBD, #DC6B2F, #00965E, #753BBD); filter: blur(70px); opacity: calc(var(--p) * .35); animation: ie-spin 14s linear infinite; z-index: 0; }
 .ie-end-tilt img { position: relative; z-index: 1; }
-@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@keyframes ie-spin { to { --a: 360deg; } }
+@property --ie-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ie-spin { to { --ie-a: 360deg; } }
 .ie-pins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .ie-pin { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, calc(-100% - 10px)) scale(.9); opacity: 0; padding: 7px 12px; border-radius: 999px; background: #111; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.18); transition: opacity .4s, transform .4s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--d) * .18s); }
 .ie-pin::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #753BBD; box-shadow: 0 0 0 4px rgba(117,59,189,.25); }
