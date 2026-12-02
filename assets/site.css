@@ -1445,3 +1445,33 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 @media (max-width: 1000px) { .pq { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .pq-row { grid-template-columns: none; } }
 @media (max-width: 600px) { .pq { grid-template-columns: minmax(0, 1fr); } .pq-row { padding: 18px 0 20px; gap: 10px; } }
+
+/* IEAT journey: one persona, emotion curve as-is vs to-be */
+.jy-key { display: flex; gap: 20px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.jy-key span { display: inline-flex; align-items: center; gap: 8px; }
+.jy-key i { display: block; width: 22px; height: 0; border-top: 2px dashed #6c6678; }
+.jy-key .tobe i { border-top: 2px solid var(--accent); }
+.jy-chart { position: relative; height: clamp(150px, 16vw, 210px); margin: 22px 0 8px; }
+.jy-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.jy-chart polyline { fill: none; vector-effect: non-scaling-stroke; stroke-width: 2; stroke-linejoin: round; }
+.jy-chart polyline.asis { stroke: #6c6678; stroke-dasharray: 5 5; }
+.jy-chart polyline.tobe { stroke: var(--accent); }
+.jy-pt { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; }
+.jy-pt i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--bg, #121016); border: 2px solid #6c6678; }
+.jy-pt.tobe i { border-color: var(--accent); background: var(--accent); }
+.jy-pt b { position: absolute; top: 14px; white-space: nowrap; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.jy-pt.tobe b { top: auto; bottom: 14px; color: var(--fg); }
+.jy-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); margin-top: 28px; }
+.jy-col { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+.jy-h b { display: block; font-size: 16px; margin-top: 6px; }
+.jy-h small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.jy-q { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.jy-fix { margin: auto 0 0; font-size: 14px; line-height: 1.45; padding-top: 10px; border-top: 1px dashed var(--line); }
+.jy-fix span { display: block; font-family: var(--mono, ui-monospace, monospace); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+@media (max-width: 900px) {
+  .jy-pt b { display: none; }
+  .jy-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .jy-col { padding: 16px 0; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: 6px 16px; }
+  .jy-h { grid-row: span 2; }
+  .jy-fix { margin: 0; }
+}
