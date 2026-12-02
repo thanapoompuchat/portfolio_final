@@ -321,3 +321,47 @@
   });
 })();
 
+
+/* Live prototype embed: load on demand, jump to screens, desktop/mobile */
+(function () {
+  document.querySelectorAll('.pt').forEach(function (pt) {
+    var view = pt.querySelector('.pt-view'), poster = pt.querySelector('.pt-poster'), url = pt.querySelector('.pt-url b'), open = pt.querySelector('.pt-open');
+    var src = pt.getAttribute('data-src'), hash = 'home', w = 1440, frame = null;
+    var small = window.matchMedia('(max-width: 860px)');
+    if (small.matches) { w = 390; pt.classList.add('is-m'); pt.querySelectorAll('.pt-dev button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.w === '390' ? 'true' : 'false'); }); }
+    function fit() {
+      if (!frame) return;
+      var vw = view.clientWidth, vh = view.clientHeight, k = Math.min(1, vw / w);
+      frame.style.width = w + 'px'; frame.style.height = (vh / k) + 'px'; frame.style.transform = 'scale(' + k + ')';
+    }
+    function load() {
+      if (frame) return;
+      frame = document.createElement('iframe');
+      frame.title = 'IEAT portal prototype'; frame.loading = 'eager';
+      frame.src = src + '#' + hash;
+      var l = document.createElement('div'); l.className = 'pt-load'; l.textContent = 'Loading prototype…'; view.appendChild(l);
+      frame.addEventListener('load', function () { l.remove(); });
+      view.appendChild(frame); if (poster) poster.remove(); fit();
+    }
+    function go(h) {
+      hash = h; url.textContent = '#' + h; open.href = src + '#' + h;
+      if (!frame) { load(); return; }
+      try { frame.contentWindow.location.hash = h; frame.contentWindow.scrollTo(0, 0); } catch (e) { frame.src = src + '#' + h; }
+    }
+    poster && poster.addEventListener('click', load);
+    pt.querySelectorAll('.pt-tabs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pt.querySelectorAll('.pt-tabs button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        go(b.dataset.h);
+      });
+    });
+    pt.querySelectorAll('.pt-dev button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pt.querySelectorAll('.pt-dev button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        w = +b.dataset.w; pt.classList.toggle('is-m', w < 600);
+        setTimeout(fit, 0); setTimeout(fit, 500);
+      });
+    });
+    window.addEventListener('resize', fit);
+  });
+})();
