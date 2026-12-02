@@ -465,3 +465,48 @@
     imgs.forEach(function (m) { m.loading = 'eager'; });
   });
 })();
+
+/* Centralize: role switcher + step-through flows */
+(function () {
+  document.querySelectorAll('.rs').forEach(function (rs) {
+    var tabs = rs.querySelectorAll('.rs-tabs button'), panels = rs.querySelectorAll('.rs-p');
+    function flowOf(p) { return p.querySelector('.rs-flow:not([hidden])'); }
+    function setStep(p, k) {
+      var fl = flowOf(p), lis = fl.querySelectorAll('li');
+      k = Math.max(0, Math.min(lis.length - 1, k)); p.dataset.k = k;
+      lis.forEach(function (li, j) { li.classList.toggle('done', j <= k); li.classList.toggle('cur', j === k); });
+      p.querySelector('.rs-prev').disabled = k === 0;
+      var nx = p.querySelector('.rs-next'); nx.disabled = false;
+      nx.textContent = k === lis.length - 1 ? 'Start again ↺' : 'Next step →';
+    }
+    panels.forEach(function (p) {
+      p.querySelectorAll('.rs-flow').forEach(function (fl) {
+        fl.querySelectorAll('li').forEach(function (li, j) { li.addEventListener('click', function () { setStep(p, j); }); });
+      });
+      p.querySelector('.rs-next').addEventListener('click', function () {
+        var n = flowOf(p).querySelectorAll('li').length, k = +p.dataset.k;
+        setStep(p, k >= n - 1 ? 0 : k + 1);
+      });
+      p.querySelector('.rs-prev').addEventListener('click', function () { setStep(p, +p.dataset.k - 1); });
+      p.querySelectorAll('.rs-ft button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          p.querySelectorAll('.rs-ft button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          p.querySelectorAll('.rs-flow').forEach(function (fl) { fl.hidden = fl.dataset.f !== b.dataset.f; });
+          setStep(p, 0);
+        });
+      });
+      setStep(p, 0);
+    });
+    function show(i) {
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach(function (p, k) { p.hidden = k !== i; });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+        if (d) { e.preventDefault(); var j = (i + d + tabs.length) % tabs.length; show(j); tabs[j].focus(); }
+      });
+    });
+  });
+})();
