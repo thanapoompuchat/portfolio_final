@@ -714,3 +714,160 @@
   more.addEventListener('click', function () { st.all = true; drawDet(); });
   draw();
 })();
+
+/* Centralize · 02 root problems */
+(function () {
+  var rp = document.querySelector('.rp'); if (!rp) return;
+  var tabs = rp.querySelectorAll('.rp-tabs button'), ps = rp.querySelectorAll('.rp-p');
+  function count(p) {
+    p.querySelectorAll('.cnt').forEach(function (c) {
+      var n = +c.dataset.n, t0 = null;
+      function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 700); c.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }
+      requestAnimationFrame(f);
+    });
+  }
+  function show(i) {
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); });
+    ps.forEach(function (p, j) { p.hidden = j !== i; });
+    count(ps[i]);
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+  rp.querySelector('.rp-tabs').addEventListener('keydown', function (e) {
+    var i = [].indexOf.call(tabs, document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); i = (i + 1) % tabs.length; tabs[i].focus(); show(i); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); i = (i + tabs.length - 1) % tabs.length; tabs[i].focus(); show(i); }
+  });
+})();
+
+/* Centralize · 03 roles on one line */
+(function () {
+  var ro = document.querySelector('.ro'); if (!ro) return;
+  var R = [
+    { x: 14, goal: 'See every airport in one place and pass problems to the right team in time.', do: 'Read-only views, alerts and hand-off. No gate controls.',
+      st: ['See one dashboard across all airports, to know the state of the whole system.', 'Receive national alerts, to respond to major incidents straight away.', 'Search a person across airports, to check a traveller’s history.'],
+      f: [{ n: '', s: ['Log in', 'All airports overview', 'National alerts', 'Cross-airport search'], e: [['', 'Executive summary']] }] },
+    { x: 50, goal: 'Watch their airport or side, open the incident, act, and confirm the result.', do: 'Controls sit next to the state they change. Risky actions ask for a reason and are logged.',
+      st: ['Pick a gate with an incident, to see what happened and deal with it.', 'See the passenger’s passport and biometric results, to decide whether to allow or refuse.', 'Review past logs, to check the team’s decisions (unit heads).'],
+      f: [{ n: 'Operation staff', s: ['Log in, pick site', 'Gate status for my side', 'Open the gate with an incident', 'Passport and biometrics'], e: [['ok', 'Pass: open the door'], ['bad', 'Fail: close, log incident']] },
+          { n: 'Admin / supervisor', s: ['Log in, pick site', 'Airport console', 'Gate status and alerts', 'Open, close or configure'], e: [['', 'Users and permissions'], ['', 'Special lanes, export']] }] },
+    { x: 86, goal: 'Keep nationality, visa and behaviour rules current, so the automated checks follow the latest policy.', do: 'One master-data template with validation, duplicate-code errors and a guard on deleting data in use.',
+      st: ['Set visa rules per country, for arrivals.', 'Set behaviour rules (visa run, in-out, overstay) per country.', 'Log every change with a version.'],
+      f: [{ n: '', s: ['Log in', 'Nationality list', 'Visa rules per country', 'Behaviour rules'], e: [['ok', 'Save with a version']] }] }
+  ];
+  var tabs = ro.querySelectorAll('.ro-roles button'), card = ro.querySelector('.ro-card'), line = ro.querySelector('.ro-line');
+  var goal = ro.querySelector('.ro-goal'), dO = ro.querySelector('.ro-do'), st = ro.querySelector('.ro-st'), fl = ro.querySelector('.ro-flow'), ft = ro.querySelector('.ro-ft'), play = ro.querySelector('.ro-play');
+  var cur = 0, fi = 0, step = -1, timer = null;
+  var esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  function setStep(k) {
+    step = k;
+    fl.querySelectorAll('li').forEach(function (li, j) { li.classList.toggle('done', j <= k); li.classList.toggle('cur', j === k); });
+  }
+  function drawFlow() {
+    var f = R[cur].f[fi];
+    fl.innerHTML = f.s.map(function (x, j) { return '<li><span>' + (j + 1) + '</span>' + esc(x) + '</li>'; }).join('') +
+      '<li><span>' + (f.s.length + 1) + '</span><div class="ro-end-s">' + f.e.map(function (e) { return '<em class="' + e[0] + '">' + esc(e[1]) + '</em>'; }).join('') + '</div></li>';
+    fl.querySelectorAll('li').forEach(function (li, j) { li.addEventListener('click', function () { stop(); setStep(j); }); });
+    setStep(-1);
+  }
+  function stop() { clearInterval(timer); timer = null; play.textContent = '▶ Play the flow'; }
+  function run() {
+    stop(); setStep(-1); var n = fl.querySelectorAll('li').length, k = -1;
+    play.textContent = '■ Stop';
+    timer = setInterval(function () { k++; setStep(k); if (k >= n - 1) stop(); }, 650);
+  }
+  play.addEventListener('click', function () { timer ? stop() : run(); });
+  function show(i, auto) {
+    cur = i; fi = 0; stop();
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); });
+    line.style.setProperty('--x', R[i].x + '%');
+    goal.textContent = R[i].goal; dO.textContent = R[i].do;
+    st.innerHTML = R[i].st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    ft.innerHTML = R[i].f.length > 1 ? R[i].f.map(function (f, j) { return '<button type="button" data-f="' + j + '" aria-pressed="' + (j === 0) + '">' + esc(f.n) + '</button>'; }).join('') : '';
+    card.classList.remove('sw'); void card.offsetWidth; card.classList.add('sw');
+    drawFlow();
+    if (auto !== false) run();
+  }
+  ft.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; fi = +b.dataset.f; ft.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); drawFlow(); run(); });
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+  show(0, false);
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: .5 }); io.observe(card); }
+  /* passenger */
+  var pax = ro.querySelector('.ro-pax'), pl = pax.querySelectorAll('.ro-pax-f li'), pt = null;
+  pax.querySelector('.ro-pax-b').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var r = b.dataset.r, k = -1, failAt = 3;
+    clearInterval(pt); pax.removeAttribute('data-r'); pl.forEach(function (li) { li.classList.remove('on', 'x'); });
+    pt = setInterval(function () {
+      k++;
+      if (k < 4) { pl[k].classList.add(r === 'bad' && k === failAt - 1 ? 'x' : 'on'); if (r === 'bad' && k === failAt - 1) { pl[4].classList.add('x'); pax.setAttribute('data-r', r); clearInterval(pt); } }
+      else { pl[4].classList.add('on'); pax.setAttribute('data-r', r); clearInterval(pt); }
+    }, 420);
+  });
+})();
+
+/* Centralize · 04 sitemap before / after */
+(function () {
+  var sm = document.querySelector('.sm'); if (!sm) return;
+  var os = sm.querySelectorAll('.sm-o'), ls = sm.querySelectorAll('.sm-ol'), lab = sm.querySelector('.sm-st');
+  sm.querySelector('.sm-seg').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; sm.dataset.v = b.dataset.v;
+    sm.querySelectorAll('.sm-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  });
+  function pick(i) {
+    os.forEach(function (o, j) { o.classList.toggle('on', j === i); });
+    ls.forEach(function (l, j) { l.hidden = j !== i; });
+    lab.textContent = os[i].querySelector('.sm-on').textContent + ' · ' + os[i].querySelector('b').textContent + ' pages';
+  }
+  os.forEach(function (o, i) { o.addEventListener('click', function () { pick(i); }); });
+  pick(1);
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sm.classList.add('in'); io.disconnect(); } }, { threshold: .3 }); io.observe(sm); } else sm.classList.add('in');
+})();
+
+/* Centralize · 05 decision cards */
+(function () {
+  var cs = document.querySelectorAll('.dc'); if (!cs.length) return;
+  cs.forEach(function (c) {
+    function tog() { c.classList.toggle('open'); }
+    c.addEventListener('click', function (e) { if (e.target.closest('.dc-go')) return; tog(); });
+    c.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); tog(); } });
+  });
+  document.querySelectorAll('.dc-go').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.querySelector('.pf-tabs button[data-i="' + b.dataset.i + '"]'); if (t) t.click();
+      var a = document.getElementById('proof'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+
+/* Centralize · 07 guarded action + table states */
+(function () {
+  var cg = document.querySelector('.cg');
+  if (cg) {
+    var dlg = cg.querySelector('.cg-dlg'), ta = cg.querySelector('textarea'), ok = cg.querySelector('.cg-ok'), gate = cg.querySelector('.cg-gate'), log = cg.querySelector('.cg-log'), door = 'Entry';
+    cg.querySelector('.cg-open').addEventListener('click', function () { dlg.hidden = false; ta.focus(); });
+    cg.querySelector('.cg-cancel').addEventListener('click', function () { dlg.hidden = true; });
+    cg.querySelector('.cg-door').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; door = b.dataset.d; cg.querySelectorAll('.cg-door button').forEach(function (x) { x.setAttribute('aria-checked', x === b); }); });
+    ta.addEventListener('input', function () { ok.disabled = ta.value.trim().length < 5; });
+    ok.addEventListener('click', function () {
+      var d = new Date(), t = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) { return ('0' + n).slice(-2); }).join(':');
+      var row = document.createElement('div'); row.innerHTML = '<b>' + t + '</b> · AAE08 · ' + door + ' door opened · “' + ta.value.trim().replace(/[<>&]/g, '') + '”';
+      log.prepend(row); while (log.children.length > 3) log.lastChild.remove();
+      dlg.hidden = true; ta.value = ''; ok.disabled = true;
+      gate.classList.add('ok'); gate.querySelector('.cg-st').textContent = 'เปิดแล้ว · Opened';
+      setTimeout(function () { gate.classList.remove('ok'); gate.querySelector('.cg-st').textContent = 'ไม่ผ่าน · Fault'; }, 2600);
+    });
+  }
+  var ts = document.querySelector('.ts');
+  if (ts) ts.querySelector('.ts-seg').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; ts.querySelector('.ts-t').dataset.s = b.dataset.s;
+    ts.querySelectorAll('.ts-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  });
+})();
+
+/* Centralize · 08 goals */
+(function () {
+  var g = document.querySelector('.gls'); if (!g) return;
+  g.querySelector('.gl-seg').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; g.dataset.v = b.dataset.v;
+    g.querySelectorAll('.gl-seg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+  });
+})();
