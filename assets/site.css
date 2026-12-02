@@ -1505,3 +1505,13 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .jy-pt.on i { transform: scale(1.5); }
 .jy-pt i { transition: transform .25s; }
 .jy-col.on .jy-q { color: var(--fg); }
+/* collapsible sitemap */
+.iamap-d { margin-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.iamap-d summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 14px; padding: 18px 0; }
+.iamap-d summary::-webkit-details-marker { display: none; }
+.iamap-d summary span { font-size: 17px; font-weight: 600; }
+.iamap-d summary span::before { content: "+"; display: inline-block; width: 22px; color: var(--accent); transition: transform .25s; }
+.iamap-d[open] summary span::before { content: "–"; }
+.iamap-d summary small { font-size: 13px; color: var(--muted); }
+.iamap-d summary:hover span { color: var(--accent); }
+.iamap-d .iamap { margin: 0 0 24px; }
