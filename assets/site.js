@@ -510,3 +510,23 @@
     });
   });
 })();
+
+/* Centralize design system: status picker, ramp copy */
+(function () {
+  var card = document.querySelector('.cz-card');
+  document.querySelectorAll('.cz-chip').forEach(function (c, _, all) {
+    c.addEventListener('click', function () {
+      all.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      card.style.setProperty('--bg', c.dataset.bg); card.style.setProperty('--fg2', c.dataset.fg); card.style.setProperty('--ln', c.dataset.line);
+      card.querySelector('.cz-badge').textContent = c.dataset.t; card.querySelector('.cz-mean').textContent = c.dataset.m;
+    });
+  });
+  document.querySelectorAll('.cz-sw').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var code = b.querySelector('code'), hex = b.dataset.hex;
+      function done() { code.textContent = 'Copied'; b.classList.add('copied'); setTimeout(function () { code.textContent = hex; b.classList.remove('copied'); }, 1000); }
+      if (navigator.clipboard) navigator.clipboard.writeText(hex).then(done, done); else done();
+    });
+  });
+  document.querySelectorAll('.cz-sar, .cz-mono').forEach(function (t) { t.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } }); });
+})();

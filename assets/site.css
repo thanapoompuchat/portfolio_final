@@ -1768,3 +1768,39 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   .rs-tabs button small { display: none; }
   .rs-top, .rs-mid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Centralize: interactive design system ---------- */
+.cz-st { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 40px); align-items: center; }
+.cz-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.cz-chip { all: unset; cursor: pointer; font-family: "Sarabun", var(--sans); font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 8px; opacity: .55; transition: opacity .2s, transform .2s, box-shadow .2s; }
+.cz-chip:hover { opacity: .85; }
+.cz-chip[aria-pressed="true"] { opacity: 1; transform: translateX(6px); box-shadow: 0 0 0 2px currentColor; }
+.cz-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cz-card { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--ln); border-radius: 12px; padding: 18px 20px; box-shadow: 0 10px 30px -14px rgba(11,26,46,.25); transition: border-color .3s; font-family: "Sarabun", var(--sans); }
+.cz-card-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.cz-card-h b { font: 500 20px/1 "IBM Plex Mono", var(--mono); }
+.cz-badge { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: var(--bg); color: var(--fg2); transition: background .3s, color .3s; }
+.cz-mean { margin: 14px 0; font-size: 15px; color: var(--fg); }
+.cz-card-f { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); }
+.cz-card-f code { font: 400 13px/1 "IBM Plex Mono", var(--mono); color: var(--muted); }
+.cz-ramp { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 12px; }
+.cz-ramp + .cz-ramp { margin-top: 8px; }
+.cz-ramp > span { font-size: 13px; font-weight: 600; }
+.cz-strip { display: flex; height: 40px; border-radius: 6px; overflow: hidden; }
+.cz-sw { all: unset; cursor: pointer; position: relative; flex: 1 1 0; min-width: 0; background: var(--c); transition: flex-grow .3s cubic-bezier(.2,.8,.2,1); }
+.cz-sw code { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 500 10.5px/1 var(--mono); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.55); opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.cz-strip:hover .cz-sw:hover, .cz-sw:focus-visible { flex-grow: 2.6; }
+.cz-sw:hover code, .cz-sw:focus-visible code, .cz-sw.copied code { opacity: 1; }
+.cz-type { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); }
+.cz-tk { font: 400 11px/1.3 var(--mono); color: var(--muted); }
+.cz-sar, .cz-mono { margin: 8px 0 0; outline: none; border-radius: 4px; cursor: text; }
+.cz-sar { font: 600 clamp(22px, 2.4vw, 30px)/1.3 "Sarabun", var(--sans); }
+.cz-mono { font: 500 clamp(17px, 1.8vw, 22px)/1.4 "IBM Plex Mono", var(--mono); }
+.cz-sar:hover, .cz-mono:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.cz-sar:focus, .cz-mono:focus { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+@media (max-width: 860px) {
+  .cz-st, .cz-type { grid-template-columns: minmax(0, 1fr); }
+  .cz-chips { flex-direction: row; flex-wrap: wrap; }
+  .cz-chip[aria-pressed="true"] { transform: none; }
+  .cz-ramp { grid-template-columns: 64px minmax(0, 1fr); }
+}
