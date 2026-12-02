@@ -1475,3 +1475,33 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   .jy-h { grid-row: span 2; }
   .jy-fix { margin: 0; }
 }
+/* journey interactions */
+.jy:focus-visible { outline: none; }
+.jy-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.jy-seg, .jy-step { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.jy-bar button { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s; }
+.jy-bar button:hover { color: var(--fg); }
+.jy-seg button.on { background: var(--fg); color: var(--bg); }
+.jy-seg i { display: block; width: 16px; height: 0; border-top: 2px dashed #6c6678; }
+.jy-seg i.k-tobe { border-top: 2px solid var(--accent); }
+.jy-step button { padding: 7px 12px; }
+.jy-count { font-size: 12.5px; color: var(--muted); padding: 0 6px; align-self: center; min-width: 86px; text-align: center; }
+/* line draw-in */
+.jy-chart polyline { transition: opacity .35s; }
+.jy-chart polyline.tobe { stroke-dasharray: 1400; stroke-dashoffset: 1400; transition: stroke-dashoffset 1.4s cubic-bezier(.3,.7,.2,1) .35s, opacity .35s; }
+.jy.in .jy-chart polyline.tobe, .jy:not(.reveal) .jy-chart polyline.tobe { stroke-dashoffset: 0; }
+.jy-pt { transition: opacity .35s; cursor: pointer; }
+/* modes */
+.jy[data-mode="asis"] .tobe, .jy[data-mode="tobe"] .asis { opacity: 0; pointer-events: none; }
+.jy[data-mode="asis"] .jy-fix { opacity: .25; }
+.jy[data-mode="tobe"] .jy-q { opacity: .3; }
+.jy-q, .jy-fix, .jy-col { transition: opacity .3s; }
+/* active step */
+.jy-col { cursor: pointer; }
+.jy[data-step] .jy-col:not(.on) { opacity: .32; }
+.jy[data-step] .jy-pt:not(.on) { opacity: .3; }
+.jy[data-mode="asis"][data-step] .jy-pt.tobe, .jy[data-mode="tobe"][data-step] .jy-pt.asis { opacity: 0; }
+.jy-col.on { border-top-color: var(--accent); }
+.jy-pt.on i { transform: scale(1.5); }
+.jy-pt i { transition: transform .25s; }
+.jy-col.on .jy-q { color: var(--fg); }

@@ -287,3 +287,36 @@
     chips.forEach(function (c) { c.addEventListener('click', function () { set(c.classList.contains('on') && c.dataset.role ? '' : c.dataset.role); }); });
   });
 })();
+
+/* IEAT journey: as-is / to-be toggle and step-through for presenting */
+(function () {
+  document.querySelectorAll('.jy').forEach(function (j) {
+    var cols = [].slice.call(j.querySelectorAll('.jy-col'));
+    var pts = [].slice.call(j.querySelectorAll('.jy-pt'));
+    var count = j.querySelector('.jy-count');
+    var cur = -1;
+    function go(i) {
+      cur = i;
+      if (i < 0) { j.removeAttribute('data-step'); count.textContent = 'Step through'; }
+      else { j.setAttribute('data-step', i); count.textContent = 'Step ' + (i + 1) + ' of ' + cols.length; }
+      cols.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+      pts.forEach(function (p, k) { p.classList.toggle('on', Math.floor(k / 2) === i); });
+    }
+    j.querySelectorAll('[data-mode]').forEach(function (b) {
+      if (b === j) return;
+      b.addEventListener('click', function () {
+        j.dataset.mode = b.dataset.mode;
+        j.querySelectorAll('.jy-seg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+    });
+    function step(d) { var n = cur + d; if (n >= cols.length) n = -1; else if (n < -1) n = cols.length - 1; go(n); }
+    j.querySelectorAll('[data-step]').forEach(function (b) { if (b.tagName === 'BUTTON') b.addEventListener('click', function () { step(+b.dataset.step); }); });
+    cols.forEach(function (c, k) { c.addEventListener('click', function () { go(cur === k ? -1 : k); }); });
+    pts.forEach(function (p, k) { p.addEventListener('click', function () { var s = Math.floor(k / 2); go(cur === s ? -1 : s); }); });
+    j.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+      else if (e.key === 'Escape') go(-1);
+    });
+  });
+})();
