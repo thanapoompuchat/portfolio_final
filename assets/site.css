@@ -1635,7 +1635,32 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .ie-end-t .label { color: #753BBD; display: block; margin-bottom: 14px; }
 .ie-end-t h2 { margin: 0 auto; font-size: clamp(32px, 5.6vw, 76px); font-weight: 700; letter-spacing: -.04em; line-height: 1.02; max-width: 12ch; }
 .ie-end-t p { margin: 16px auto 0; max-width: 520px; color: #5b5866; font-size: 15px; }
-.ie-end-img { --p: 0; margin: clamp(-10px, -1vw, 0px) auto 0; max-width: 1600px; transform: translateY(calc((1 - var(--p)) * 60px)) scale(calc(.9 + var(--p) * .1)); transform-origin: 50% 100%; will-change: transform; }
+.ie-end-img { --p: 0; --rx: 0deg; --ry: 0deg; margin: clamp(-10px, -1vw, 0px) auto 0; max-width: 1600px; perspective: 1600px; }
+.ie-end-tilt { position: relative; transform: translateY(calc((1 - var(--p)) * 80px)) rotateX(calc((1 - var(--p)) * 22deg + var(--rx))) rotateY(var(--ry)) scale(calc(.9 + var(--p) * .1)); transform-origin: 50% 100%; transition: transform .25s ease-out; will-change: transform; }
+.ie-glow { position: absolute; inset: 18% 14% 8%; border-radius: 50%; background: conic-gradient(from var(--a, 0deg), #753BBD, #DC6B2F, #00965E, #753BBD); filter: blur(70px); opacity: calc(var(--p) * .35); animation: ie-spin 14s linear infinite; z-index: 0; }
+.ie-end-tilt img { position: relative; z-index: 1; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes ie-spin { to { --a: 360deg; } }
+.ie-pins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.ie-pin { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, calc(-100% - 10px)) scale(.9); opacity: 0; padding: 7px 12px; border-radius: 999px; background: #111; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.18); transition: opacity .4s, transform .4s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--d) * .18s); }
+.ie-pin::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #753BBD; box-shadow: 0 0 0 4px rgba(117,59,189,.25); }
+.ie-end.is-in .ie-pin { opacity: 1; transform: translate(-50%, calc(-100% - 10px)) scale(1); }
+@media (max-width: 700px) { .ie-pins { display: none; } }
 .ie-end-img img { width: 100%; height: auto; display: block; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-@media (prefers-reduced-motion: reduce) { .ie-end-img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ie-end-tilt { transform: none; } .ie-glow { animation: none; } }
 @media (max-width: 700px) { .ie-end-img { width: 112%; margin-left: -6%; } }
+
+/* Section 10 extras: counters, scroll-driven flow, cursor-glow notes */
+.pt-facts .cnt { font-style: normal; font-variant-numeric: tabular-nums; }
+.pt-flow { position: relative; padding-bottom: 14px; }
+.pt-flow::before, .pt-flow::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 2px; }
+.pt-flow::before { right: 0; background: var(--line); }
+.pt-flow::after { width: calc(var(--f) * 100%); background: var(--accent); }
+.pt-flow li { opacity: .35; transition: opacity .3s; }
+.pt-flow li.on { opacity: 1; }
+.pt-notes { gap: 12px; border-top: 0; }
+.pt-notes > div { position: relative; padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); overflow: hidden; }
+.pt-notes > div::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+.pt-notes > div:hover::before { opacity: 1; }
+.pt-notes > div:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.pt-notes > div > * { position: relative; }
