@@ -1266,7 +1266,7 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   background: #0c0c0f; box-shadow: inset 0 0 0 .18cqw #34343b, 0 0 0 .22cqw #b9bac1, -1.5cqw 2.6cqw 4cqw -1cqw rgba(30,20,60,.45); }
 .dvc-phone .dvc-scr { aspect-ratio: 9/19.5; border-radius: 2.6cqw; }
 .dvc-phone::before { content: ""; position: absolute; z-index: 2; top: 1.45cqw; left: 50%; width: 30%; height: 1.25cqw; transform: translateX(-50%); border-radius: 1cqw; background: #0c0c0f; pointer-events: none; }
-.dvc-scr { position: relative; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: #fff; scrollbar-width: none; }
+.dvc-scr { position: relative; overflow: hidden; background: #fff; scrollbar-width: none; }
 .dvc-scr::-webkit-scrollbar { display: none; }
 .dvc-scr img { display: block; width: 100%; height: auto; }
 .dvc-scr:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
