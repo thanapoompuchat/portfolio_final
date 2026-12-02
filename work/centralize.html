@@ -33,10 +33,27 @@
   </div></div>
 </div></section>
 <section class="slide tight"><div class="wrap"><div class="content" style="margin-top:0"><div class="pm-set"><figure class="pm pm-hero reveal" data-quad="0.18194 0.1138 0.81608 0.1138 0.8207 0.65648 0.17996 0.65648" data-sw="1586" data-sh="845"><div class="pm-box"><img class="pm-bg" src="../images/mockups/centralize-dashboard-desk.jpg" width="1517" height="949" alt="Redesigned gate dashboard on a desktop display" loading="lazy"><div class="pm-scr" tabindex="0" role="region" aria-label="Gate dashboard, scrollable"><img src="../images/centralize/dashboard.png" alt="" loading="lazy"></div></div><figcaption>The new dashboard: counts as filters, one issue per gate card. Scroll the screen to see the whole page. <a href="../images/centralize/dashboard.png" target="_blank" rel="noopener">Full screen ↗</a></figcaption></figure></div></div></div></section>
-<section class="slide"><div class="wrap">
+<section class="slide er-sec"><div class="wrap">
   <span class="label">01 · Expert review</span>
-  <h2>Start from the live system, not a blank page</h2><p class="sub">I reviewed every module of the existing tool, from login to master data, against Nielsen’s ten heuristics. Each finding was logged with the heuristic it broke or met and a recommendation. The dashboard module, as an example:</p>
-  <div class="content"><div class="stats reveal" style="--cols:4"><div><b>10</b><span>modules reviewed</span></div><div><b>10</b><span>heuristics as the checklist</span></div><div><b>6</b><span>user groups mapped</span></div><div><b>9</b><span>root problems found</span></div></div></div><div class="content"><div class="scroll-x reveal"><table class="metrics cm-tb cm-find"><thead><tr><th>#</th><th>Finding</th><th>Heuristic</th><th>Recommendation</th></tr></thead><tbody><tr><td>01</td><td>Status uses many colours and styles, so staff have to remember what each one means.</td><td><span class="cm-tag bad">Broken</span>6 · Recognition rather than recall</td><td>Colour, icon and label together, with a legend for rare states.</td></tr><tr><td>02</td><td>The connection modal mixes main options and sub-options. It is unclear which checkboxes belong to which radio button.</td><td><span class="cm-tag bad">Broken</span>6 · Recognition rather than recall</td><td>Group it: connection type, then systems, then extra checks, with indentation and helper text.</td></tr><tr><td>03</td><td>Red borders on most gate cards. A critical fault looks the same as a normal state.</td><td><span class="cm-tag bad">Broken</span>8 · Aesthetic and minimalist design</td><td>Red only where a person is needed. Tone down everything else.</td></tr><tr><td>04</td><td>High information density. Staff scan every card to find the one that matters.</td><td><span class="cm-tag bad">Broken</span>8 · Aesthetic and minimalist design</td><td>Per card: gate name, main status, critical issue, one primary action.</td></tr><tr><td>05</td><td>The detail page is split into gate, devices, passenger result, timeline and biometrics.</td><td><span class="cm-tag good">Met</span>6 · Recognition rather than recall</td><td>Keep the sections. Make the headings stronger than the data.</td></tr><tr><td>06</td><td>Dashboard → settings → detail lets staff drill down from the overview.</td><td><span class="cm-tag good">Met</span>7 · Flexibility and efficiency</td><td>Keep the flow. Add a clear way back to the dashboard.</td></tr></tbody></table></div></div><div class="content"><p class="note">Findings that met a heuristic were kept on purpose. Not everything in the old tool was broken.</p></div>
+  <h2>Every screen, against all ten heuristics</h2><p class="sub">Before drawing anything, I went through the live tool screen by screen, from login to master data. Each finding was logged with the heuristic it broke or met and a fix. Click a module, a heuristic or a pattern to read the actual findings.</p>
+  <div class="content"><div class="stats reveal" style="--cols:4"><div><b class="cnt" data-n="10">10</b><span>modules</span></div><div><b class="cnt" data-n="32">32</b><span>screens reviewed</span></div><div><b class="cnt" data-n="223">223</b><span>findings logged</span></div><div><b class="cnt" data-n="75">75</b><span>things kept on purpose</span></div></div></div>
+  <div class="content"><div class="er reveal" data-mode="b">
+    <div class="er-top">
+      <div class="er-mapw">
+        <div class="er-bar"><div class="gw-seg er-seg" role="group" aria-label="Show"><button type="button" data-mode="b" aria-pressed="true">Broken · 148</button><button type="button" data-mode="k" aria-pressed="false">Met · 75</button></div><span class="er-hint">Darker = more findings</span></div>
+        <div class="er-map" role="grid" aria-label="Findings by module and heuristic"></div>
+        <ol class="er-key"></ol>
+      </div>
+      <div class="er-pats"><span class="tiny">Patterns that repeat across modules</span><div class="er-pl"></div></div>
+    </div>
+    <div class="er-det" aria-live="polite">
+      <div class="er-dh"><div><span class="tiny er-crumb"></span><h3 class="er-title"></h3></div><button type="button" class="er-clear" hidden>Clear filter ✕</button></div>
+      <div class="er-tabs" role="tablist"></div>
+      <div class="er-list"></div>
+      <button type="button" class="er-more" hidden></button>
+    </div>
+  </div></div>
+  <div class="content"><p class="note">Error prevention broke the most often, 56 times, almost all in forms that save to live systems. That is why D3 makes risky actions ask for a reason, and why the D6 templates ship with duplicate checks, impact warnings and save feedback built in.</p></div>
 </div></section>
 <section class="slide"><div class="wrap">
   <span class="label">02 · Root problems</span>
@@ -75,6 +92,7 @@
 <nav class="wrap pn" aria-label="More projects"><a class="pn-p" href="ieat.html"><span class="tiny">Previous project</span><span class="t">IEAT Web Portal</span><span class="ar" aria-hidden="true">←</span></a><a class="pn-n" href="vibirs.html"><span class="tiny">Next project</span><span class="t">Vibirs</span><span class="ar" aria-hidden="true">→</span></a></nav>
 </main>
 <footer class="wrap end tiny"><span>© 2026 Thanapoom Puchat</span><a href="../index.html#work">All work</a></footer>
+<script src="../assets/cz-review.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

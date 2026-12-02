@@ -624,3 +624,93 @@
   gw.querySelector('.gw-reset').addEventListener('click', reset);
   build();
 })();
+
+/* Centralize · expert review explorer */
+(function () {
+  var root = document.querySelector('.er'), R = window.CZ_REVIEW;
+  if (!root || !R) return;
+  var map = root.querySelector('.er-map'), pl = root.querySelector('.er-pl'), key = root.querySelector('.er-key');
+  var tabs = root.querySelector('.er-tabs'), list = root.querySelector('.er-list'), more = root.querySelector('.er-more');
+  var titleEl = root.querySelector('.er-title'), crumb = root.querySelector('.er-crumb'), clear = root.querySelector('.er-clear');
+  var st = { mode: 'b', mod: 1, scr: 0, h: null, pat: null, all: false };
+  var esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+  var rows = [];
+  R.M.forEach(function (m, mi) { m.s.forEach(function (s, si) { s.f.forEach(function (f) { rows.push({ mi: mi, si: si, t: f[0], h: f[1], f: f[2], x: f[3], p: f[4] || '' }); }); }); });
+  key.innerHTML = R.H.map(function (h, i) { return '<li><b>H' + (i + 1) + '</b>' + esc(h) + '</li>'; }).join('');
+  /* patterns */
+  var pc = {}; rows.forEach(function (r) { if (r.p) pc[r.p] = (pc[r.p] || 0) + 1; });
+  var pk = Object.keys(R.P).sort(function (a, b) { return (pc[b] || 0) - (pc[a] || 0); });
+  var pmax = Math.max.apply(null, pk.map(function (k) { return pc[k] || 0; }));
+  pl.innerHTML = pk.map(function (k) { return '<button type="button" class="er-p' + (k === 'ro' ? ' kp' : '') + '" data-p="' + k + '" aria-pressed="false"><span>' + esc(R.P[k]) + '</span><b>' + (pc[k] || 0) + '</b><i style="--w:' + Math.round((pc[k] || 0) / pmax * 100) + '%"></i></button>'; }).join('');
+  function count(mi, h) { var n = 0; rows.forEach(function (r) { if (r.mi === mi && r.t === st.mode && (h == null || r.h === h)) n++; }); return n; }
+  function drawMap() {
+    var max = 1, i, h, html = '<span></span>';
+    for (i = 0; i < R.M.length; i++) for (h = 1; h <= 10; h++) max = Math.max(max, count(i, h));
+    for (h = 1; h <= 10; h++) html += '<button type="button" class="h' + (st.h === h && st.mod == null ? ' on' : '') + '" data-h="' + h + '" title="' + esc(R.H[h - 1]) + '">H' + h + '</button>';
+    html += '<span class="t">Σ</span>';
+    R.M.forEach(function (m, mi) {
+      var dim = st.pat && !rows.some(function (r) { return r.mi === mi && r.p === st.pat; });
+      html += '<button type="button" class="rn' + (st.mod === mi && !st.pat ? ' on' : '') + (dim ? ' dim' : '') + '" data-m="' + mi + '">' + esc(m.m) + '</button>';
+      for (h = 1; h <= 10; h++) {
+        var n = count(mi, h), on = st.mod === mi && st.h === h, hi = (st.h === h && st.mod == null) || (st.pat && rows.some(function (r) { return r.mi === mi && r.h === h && r.p === st.pat; }));
+        html += n ? '<button type="button" class="c' + (on ? ' on' : '') + (hi ? ' hi' : '') + (dim ? ' dim' : '') + '" data-m="' + mi + '" data-h="' + h + '" style="--v:' + (0.16 + 0.84 * Math.sqrt(n / max)).toFixed(2) + '" aria-label="' + esc(m.m) + ', H' + h + ': ' + n + '">' + n + '</button>' : '<span class="c z"></span>';
+      }
+      html += '<span class="t">' + count(mi, null) + '</span>';
+    });
+    map.innerHTML = html;
+  }
+  function fRow(r, label) {
+    var m = R.M[r.mi];
+    return '<div class="er-f ' + r.t + '"><div class="tg"><b>' + (r.t === 'b' ? 'Broken' : 'Met') + '</b><br>H' + r.h + ' · ' + esc(R.H[r.h - 1]) + '</div><div>' + (label ? '<span class="sc">' + esc(m.m + ' · ' + m.s[r.si].n) + '</span>' : '') + esc(r.f) + '</div><div class="fx">' + esc(r.x) + '</div></div>';
+  }
+  function drawDet() {
+    var sel, label = true, t, c;
+    tabs.innerHTML = ''; tabs.hidden = true;
+    if (st.pat) {
+      sel = rows.filter(function (r) { return r.p === st.pat; });
+      var scr = {}; sel.forEach(function (r) { scr[r.mi + '.' + r.si] = 1; });
+      t = R.P[st.pat]; c = 'Pattern · ' + sel.length + ' findings on ' + Object.keys(scr).length + ' screens';
+    } else if (st.mod != null && st.h == null) {
+      var m = R.M[st.mod];
+      t = m.m; c = 'Module · ' + m.s.length + (m.s.length > 1 ? ' screens' : ' screen') + ' · ' + count(st.mod, null) + (st.mode === 'b' ? ' broken' : ' met');
+      if (m.s.length > 1) {
+        tabs.hidden = false;
+        tabs.innerHTML = m.s.map(function (s, si) { return '<button type="button" role="tab" data-s="' + si + '" aria-selected="' + (si === st.scr) + '">' + esc(s.n) + '<span>' + s.f.length + '</span></button>'; }).join('');
+      }
+      sel = rows.filter(function (r) { return r.mi === st.mod && r.si === st.scr; }); label = false;
+    } else if (st.mod != null) {
+      t = R.M[st.mod].m + ' · H' + st.h; c = R.H[st.h - 1];
+      sel = rows.filter(function (r) { return r.mi === st.mod && r.h === st.h; }).sort(function (a, b) { return (a.t === st.mode ? 0 : 1) - (b.t === st.mode ? 0 : 1); });
+    } else {
+      t = 'H' + st.h + ' · ' + R.H[st.h - 1];
+      sel = rows.filter(function (r) { return r.h === st.h && r.t === st.mode; });
+      c = 'Heuristic · ' + sel.length + (st.mode === 'b' ? ' times broken' : ' times met') + ' across modules';
+    }
+    titleEl.textContent = t; crumb.textContent = c;
+    clear.hidden = !(st.pat || st.h != null);
+    var cap = 8, show = st.all ? sel : sel.slice(0, cap);
+    list.innerHTML = show.map(function (r) { return fRow(r, label); }).join('');
+    more.hidden = sel.length <= cap || st.all;
+    more.textContent = 'Show all ' + sel.length + ' findings';
+  }
+  function draw() {
+    root.dataset.mode = st.mode;
+    root.querySelectorAll('.er-seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === st.mode); });
+    pl.querySelectorAll('.er-p').forEach(function (b) { var on = b.dataset.p === st.pat; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    drawMap(); drawDet();
+  }
+  root.querySelector('.er-seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.mode = b.dataset.mode; st.all = false; draw(); });
+  map.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    st.pat = null; st.all = false;
+    if (b.classList.contains('rn')) { st.mod = +b.dataset.m; st.h = null; st.scr = 0; }
+    else if (b.classList.contains('c')) { st.mod = +b.dataset.m; st.h = +b.dataset.h; }
+    else if (b.classList.contains('h')) { st.mod = null; st.h = +b.dataset.h; }
+    draw();
+  });
+  pl.addEventListener('click', function (e) { var b = e.target.closest('.er-p'); if (!b) return; st.all = false; if (st.pat === b.dataset.p) { st.pat = null; if (st.mod == null && st.h == null) st.mod = 1; } else { st.pat = b.dataset.p; } draw(); });
+  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.scr = +b.dataset.s; st.all = false; draw(); });
+  clear.addEventListener('click', function () { st.pat = null; st.h = null; if (st.mod == null) st.mod = 1; st.scr = 0; st.all = false; draw(); });
+  more.addEventListener('click', function () { st.all = true; drawDet(); });
+  draw();
+})();
