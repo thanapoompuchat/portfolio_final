@@ -557,3 +557,70 @@
     show(0);
   });
 })();
+
+/* Centralize: find-the-broken-gates game */
+(function () {
+  var gw = document.querySelector('.gw'); if (!gw) return;
+  var grid = gw.querySelector('.gw-grid'), cnt = gw.querySelector('.gw-cnt'), foundEl = gw.querySelector('.gw-found'), timeEl = gw.querySelector('.gw-time');
+  var devices = ['Digital sign', 'Passport reader', 'Fingerprint', 'Printer', 'Door 1', 'Door 2'];
+  var faults = {
+    3: { dev: 2, t: 'Fault', c: '#FF4C51', cb: '#FFDBDC', cf: '#BF393D', msg: 'Fingerprint scanner not responding · 16:58' },
+    8: { dev: 1, t: 'Fault', c: '#FF4C51', cb: '#FFDBDC', cf: '#BF393D', msg: 'Passport reader error · 16:41' },
+    13: { dev: 5, t: 'Needs checking', c: '#DC6B2F', cb: '#F8E1D5', cf: '#A55023', msg: 'Door 2 held open · 16:37' },
+    17: { dev: 3, t: 'Needs checking', c: '#DC6B2F', cb: '#F8E1D5', cf: '#A55023', msg: 'Printer paper low · 16:22' },
+    22: { dev: 0, t: 'Fault', c: '#FF4C51', cb: '#FFDBDC', cf: '#BF393D', msg: 'Digital sign offline · 15:50' }
+  };
+  var N = 24, mode = 'before', found = {}, t0 = 0, timer = 0, results = {};
+  function build() {
+    grid.innerHTML = '';
+    for (var i = 0; i < N; i++) {
+      var f = faults[i], id = 'AAE' + String(i + 1).padStart(2, '0');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'gw-g' + (f ? ' bad' : ''); b.dataset.i = i;
+      if (f) { b.style.setProperty('--c', f.c); b.style.setProperty('--cb', f.cb); b.style.setProperty('--cf', f.cf); }
+      var rows = devices.map(function (d, k) { var bad = f && f.dev === k; return '<li>' + d + '<i class="' + (bad ? '' : 'g') + '">' + (bad ? '✕' : '✓') + '</i></li>'; }).join('');
+      b.innerHTML = '<h5>' + id + '<small>' + (i < 12 ? 'Zone 1' : 'Zone 2') + '</small></h5><ul>' + rows + '</ul><span class="gw-b">' + (f ? f.t : 'Ready') + '</span><span class="gw-iss">' + (f ? f.msg : '') + '</span>';
+      b.setAttribute('aria-label', id + (f ? ', ' + f.t : ', Ready'));
+      grid.appendChild(b);
+    }
+  }
+  function fmt(ms) { return (ms / 1000).toFixed(1) + 's'; }
+  function tick() { timeEl.textContent = fmt(performance.now() - t0); timer = requestAnimationFrame(tick); }
+  function reset() {
+    cancelAnimationFrame(timer); timer = 0; t0 = 0; found = {}; timeEl.textContent = '0.0s'; foundEl.textContent = '0 / 5 found';
+    grid.querySelectorAll('.gw-g').forEach(function (g) { g.classList.remove('found'); });
+  }
+  grid.addEventListener('click', function (e) {
+    var g = e.target.closest('.gw-g'); if (!g) return;
+    if (!t0) { t0 = performance.now(); tick(); }
+    var i = +g.dataset.i;
+    if (faults[i]) {
+      if (found[i]) return; found[i] = 1; g.classList.add('found');
+      var n = Object.keys(found).length; foundEl.textContent = n + ' / 5 found';
+      if (n === 5) {
+        cancelAnimationFrame(timer); var ms = performance.now() - t0; timeEl.textContent = fmt(ms);
+        results[mode] = ms; var el = gw.querySelector('[data-r="' + mode + '"]'); el.textContent = fmt(ms);
+        if (results.before && results.after) {
+          var w = results.after < results.before ? 'after' : 'before';
+          gw.querySelectorAll('.gw-res b').forEach(function (x) { x.classList.toggle('win', x.dataset.r === w); });
+        }
+      }
+    } else { g.classList.remove('miss'); void g.offsetWidth; g.classList.add('miss'); }
+  });
+  cnt.innerHTML = '<button type="button" data-f="all" aria-pressed="true">All<b>24</b></button><button type="button" data-f="ok" aria-pressed="false">Normal<b>19</b></button><button type="button" class="abn" data-f="abn" aria-pressed="false">Abnormal<b>5</b></button>';
+  cnt.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      cnt.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      gw.dataset.filter = b.dataset.f;
+    });
+  });
+  gw.querySelectorAll('.gw-seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      gw.querySelectorAll('.gw-seg button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      mode = b.dataset.m; gw.dataset.mode = mode; cnt.hidden = mode !== 'after'; gw.dataset.filter = 'all';
+      cnt.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o.dataset.f === 'all' ? 'true' : 'false'); });
+      reset();
+    });
+  });
+  gw.querySelector('.gw-reset').addEventListener('click', reset);
+  build();
+})();
