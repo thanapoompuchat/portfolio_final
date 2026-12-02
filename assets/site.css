@@ -1533,3 +1533,5 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
     .ie-col .ie-wf { height: 600px; min-height: 0; }
   }
 }
+.trade { margin: 14px 0 12px !important; padding: 10px 0 0; border-top: 1px dashed var(--line); font-size: 14px !important; line-height: 1.55; color: var(--fg) !important; opacity: .9; }
+.trade span { display: block; font-family: var(--mono, ui-monospace, monospace); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
