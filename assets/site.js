@@ -697,7 +697,7 @@
     root.dataset.mode = st.mode;
     root.querySelectorAll('.er-seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === st.mode); });
     pl.querySelectorAll('.er-p').forEach(function (b) { var on = b.dataset.p === st.pat; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    drawMap(); drawDet();
+    drawMap(); if (list) drawDet();
   }
   root.querySelector('.er-seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.mode = b.dataset.mode; st.all = false; draw(); });
   map.addEventListener('click', function (e) {
@@ -709,9 +709,9 @@
     draw();
   });
   pl.addEventListener('click', function (e) { var b = e.target.closest('.er-p'); if (!b) return; st.all = false; if (st.pat === b.dataset.p) { st.pat = null; if (st.mod == null && st.h == null) st.mod = 1; } else { st.pat = b.dataset.p; } draw(); });
-  tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.scr = +b.dataset.s; st.all = false; draw(); });
-  clear.addEventListener('click', function () { st.pat = null; st.h = null; if (st.mod == null) st.mod = 1; st.scr = 0; st.all = false; draw(); });
-  more.addEventListener('click', function () { st.all = true; drawDet(); });
+  if (list) tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.scr = +b.dataset.s; st.all = false; draw(); });
+  if (clear) clear.addEventListener('click', function () { st.pat = null; st.h = null; if (st.mod == null) st.mod = 1; st.scr = 0; st.all = false; draw(); });
+  if (more) more.addEventListener('click', function () { st.all = true; drawDet(); });
   draw();
 })();
 
