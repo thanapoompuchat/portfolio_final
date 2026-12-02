@@ -1515,3 +1515,12 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .iamap-d summary small { font-size: 13px; color: var(--muted); }
 .iamap-d summary:hover span { color: var(--accent); }
 .iamap-d .iamap { margin: 0 0 24px; }
+/* IA before → after */
+.ia-cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); }
+.ia-cmp > div { border-top: 2px solid var(--accent); padding-top: 14px; }
+.ia-ba { display: flex; align-items: baseline; gap: 14px; margin: 12px 0 8px; }
+.ia-ba s { font-size: clamp(28px, 3vw, 40px); color: var(--muted); text-decoration-thickness: 2px; font-weight: 600; }
+.ia-ba i { font-style: normal; color: var(--muted); font-size: 22px; }
+.ia-ba b { font-size: clamp(48px, 5.4vw, 76px); line-height: 1; letter-spacing: -.04em; }
+.ia-cmp small { display: block; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 760px) { .ia-cmp { grid-template-columns: 1fr; } }
