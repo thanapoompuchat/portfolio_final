@@ -530,3 +530,30 @@
   });
   document.querySelectorAll('.cz-sar, .cz-mono').forEach(function (t) { t.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } }); });
 })();
+
+/* Centralize: decision switcher */
+(function () {
+  document.querySelectorAll('.pf-sw').forEach(function (sw) {
+    var tabs = sw.querySelectorAll('.pf-tabs button'), ps = sw.querySelectorAll('.pf-p'), cur = 0, n = ps.length;
+    var cnt = sw.querySelector('.pf-count'), prev = sw.querySelector('.pf-prev'), next = sw.querySelector('.pf-next');
+    function show(i, scroll) {
+      cur = (i + n) % n;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === cur ? 'true' : 'false'); t.tabIndex = k === cur ? 0 : -1; });
+      ps.forEach(function (p, k) { p.hidden = k !== cur; });
+      cnt.textContent = (cur + 1) + ' / ' + n; prev.disabled = cur === 0;
+      next.textContent = cur === n - 1 ? 'Back to D1 ↺' : 'Next decision →';
+      tabs[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (scroll) { var r = sw.getBoundingClientRect(); if (r.top < 0) window.scrollBy({ top: r.top - 90, behavior: 'smooth' }); }
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); show(cur + d); tabs[cur].focus(); }
+      });
+    });
+    prev.addEventListener('click', function () { show(cur - 1, true); });
+    next.addEventListener('click', function () { show(cur + 1, true); });
+    show(0);
+  });
+})();
