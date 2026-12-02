@@ -2184,3 +2184,16 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .rq-fx{margin-top:auto;padding-top:8px;font-size:12px;color:var(--muted);opacity:.75}
 @media(max-width:900px){.rq-g{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.rq-g{grid-template-columns:1fr}.rq{padding:14px}}
+
+/* Screens bento + process boards */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sg figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#f3f6fa;border:1px solid var(--line);aspect-ratio:16/10}
+.sg .sg-a{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.sg img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .5s}
+.sg figure:hover img{transform:scale(1.03)}
+.sg figcaption{position:absolute;left:10px;bottom:10px;background:rgba(10,15,25,.78);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
+.pb{margin:0 0 28px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9eaec}
+.pb img{width:100%;height:auto;display:block}
+.pb figcaption{background:var(--panel);color:var(--muted);font-size:13px;padding:10px 14px}
+@media(max-width:760px){.sg{grid-template-columns:1fr 1fr}.sg .sg-a{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}}
+.ro .pb{margin:28px 0 0}
