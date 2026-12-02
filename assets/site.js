@@ -421,3 +421,47 @@
     c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
   });
 })();
+
+/* Design system: copy colour, mirrored type samples, spacing picker; direction switcher */
+(function () {
+  document.querySelectorAll('.dz-c[data-hex]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var hex = b.dataset.hex, code = b.querySelector('code'), was = code.textContent;
+      function done() { code.textContent = 'Copied'; b.classList.add('copied'); setTimeout(function () { code.textContent = was; b.classList.remove('copied'); }, 1100); }
+      if (navigator.clipboard) navigator.clipboard.writeText(hex).then(done, done); else done();
+    });
+  });
+  var tx = document.querySelectorAll('.dz-tx');
+  tx.forEach(function (t) {
+    t.addEventListener('input', function () { var v = t.textContent; tx.forEach(function (o) { if (o !== t) o.textContent = v; }); });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } });
+  });
+  var demo = document.querySelector('.dz-demo');
+  document.querySelectorAll('.dz-sp button').forEach(function (b, _, all) {
+    b.addEventListener('click', function () {
+      all.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      var v = +b.dataset.v, n = v / 4;
+      demo.style.setProperty('--g', v);
+      demo.querySelector('.dz-read').innerHTML = '<b>padding-' + n + '</b> = ' + n + ' × 4 = <b>' + v + 'px</b>';
+    });
+  });
+  document.querySelectorAll('.dir-sw').forEach(function (sw) {
+    var tabs = sw.querySelectorAll('.dir-tabs button'), imgs = sw.querySelectorAll('.dir-stage img'), caps = sw.querySelectorAll('figcaption p');
+    sw.classList.add('is-1st');
+    function show(i) {
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); });
+      caps.forEach(function (c, k) { c.hidden = k !== i; });
+      sw.classList.toggle('is-1st', i === 0);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); });
+      t.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover)').matches) show(i); });
+      t.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+        if (d) { e.preventDefault(); var j = (i + d + tabs.length) % tabs.length; show(j); tabs[j].focus(); }
+      });
+    });
+    imgs.forEach(function (m) { m.loading = 'eager'; });
+  });
+})();
