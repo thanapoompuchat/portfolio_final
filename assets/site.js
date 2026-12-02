@@ -365,3 +365,18 @@
     window.addEventListener('resize', fit);
   });
 })();
+
+/* Closing mockup: rise and settle as it scrolls into view */
+(function () {
+  var el = document.querySelector('.ie-end-img');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking = false;
+  function upd() {
+    ticking = false;
+    var r = el.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75)));
+    el.style.setProperty('--p', p.toFixed(3));
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  window.addEventListener('resize', upd); upd();
+})();
