@@ -1824,3 +1824,4 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 }
 .pf-p .cm-gh { display: none; }
 .pf-p .cm-pf-h { border-top: 0; padding-top: 0; margin-top: 0; }
+.pf-sw .cm-pf2.pf-p { border-top: 0; padding-top: 0; margin-top: 0; }
