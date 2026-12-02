@@ -2173,3 +2173,14 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .dcs { align-items: start; }
 .gl-x { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 .gl-v { min-height: 80px; }
+
+/* Root problems: glanceable 3x3 */
+.rq-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rq{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.rq:hover{border-color:var(--accent);transform:translateY(-2px)}
+.rq-n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--accent)}
+.rq h3{font-size:18px;line-height:1.25;margin:0}
+.rq p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.rq-fx{margin-top:auto;padding-top:8px;font-size:12px;color:var(--muted);opacity:.75}
+@media(max-width:900px){.rq-g{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rq-g{grid-template-columns:1fr}.rq{padding:14px}}
