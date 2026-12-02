@@ -321,24 +321,3 @@
   });
 })();
 
-/* Design system overview: copy swatch, preview type token */
-(function () {
-  document.querySelectorAll('.ds-sw').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var hex = b.getAttribute('data-hex'), code = b.querySelector('code'), was = code.textContent;
-      function done() { code.textContent = 'Copied ' + hex; b.classList.add('copied'); setTimeout(function () { code.textContent = was; b.classList.remove('copied'); }, 1200); }
-      if (navigator.clipboard) navigator.clipboard.writeText(hex).then(done, done); else done();
-    });
-  });
-  document.querySelectorAll('.ds-type').forEach(function (card) {
-    var spec = card.querySelector('.ds-spec'), meta = card.querySelector('.ds-spec-m');
-    card.querySelectorAll('.ds-scale button').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        card.querySelectorAll('.ds-scale button').forEach(function (o) { o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'); });
-        var s = btn.dataset.s, l = btn.dataset.l, w = btn.dataset.w;
-        spec.style.setProperty('--s', s); spec.style.setProperty('--w', w);
-        meta.textContent = btn.querySelector('b').textContent + ' · ' + s + ' / ' + l + ' · ' + (w === '500' ? '65 Medium' : '55 Regular');
-      });
-    });
-  });
-})();
