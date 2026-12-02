@@ -1949,13 +1949,3 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   .er-f { grid-template-columns: 1fr; gap: 4px; }
   .er-key { grid-template-columns: 1fr; }
 }
-/* Centralize · top mockup band (reuses the IEAT closing band) */
-.ie-end.cz-top { background: #f1f5fa; }
-.cz-top .ie-end-in { padding-top: clamp(24px, 4vw, 56px); }
-.cz-top .ie-end-img { max-width: 1240px; }
-.cz-top .ie-glow { background: conic-gradient(from var(--a, 0deg), #3094F2, #00BAD1, #00965E, #3094F2); }
-.cz-top .ie-pin::after { background: #3094F2; box-shadow: 0 0 0 4px rgba(48,148,242,.25); }
-.hero:has(+ .cz-top) { padding-bottom: clamp(40px, 5vw, 72px); }
-.cz-top .ie-end-in { padding-top: clamp(8px, 2vw, 24px); }
-.cz-top .ie-end-tilt { transform: translateY(calc((1 - var(--p)) * 28px)) rotateX(calc((1 - var(--p)) * 10deg + var(--rx))) rotateY(var(--ry)) scale(calc(.96 + var(--p) * .04)); }
-.cz-top .ie-glow { opacity: calc(.15 + var(--p) * .2); }
