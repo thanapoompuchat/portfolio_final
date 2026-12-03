@@ -1020,3 +1020,11 @@
     if (es[0].isIntersecting) { step(); t = setInterval(step, 2200); }
   }, { threshold: .4 }).observe(g);
 })();
+
+/* 03 roles: light the three flows when they scroll into view */
+(function () {
+  var r = document.querySelector('.rxs'); if (!r) return;
+  if (!('IntersectionObserver' in window)) { r.classList.add('go'); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { r.classList.add('go'); io.disconnect(); } }, { threshold: .35 });
+  io.observe(r);
+})();
