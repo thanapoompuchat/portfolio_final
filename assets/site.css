@@ -2362,3 +2362,10 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .rx-end em.ok{background:#CCEADE;color:#007047;border-color:transparent}
 .rx-end em.bad{background:#FFDBDC;color:#BF393D;border-color:transparent}
 @media(max-width:900px){.rxs{grid-template-columns:1fr}.rx-goal{min-height:0}}
+/* 03: align rows across the three cards */
+@media(min-width:901px){
+  .rxs{grid-template-rows:auto auto auto 1fr;row-gap:0}
+  .rx{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:14px;align-content:start}
+  .rx-goal{min-height:0}
+  .rx-who{align-content:start}
+}
