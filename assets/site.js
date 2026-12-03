@@ -1028,3 +1028,11 @@
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { r.classList.add('go'); io.disconnect(); } }, { threshold: .35 });
   io.observe(r);
 })();
+
+/* 05 decisions: tap toggles before on touch */
+(function () {
+  document.querySelectorAll('.dd').forEach(function (c) {
+    c.addEventListener('click', function () { c.classList.toggle('b'); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('b'); } });
+  });
+})();

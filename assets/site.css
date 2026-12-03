@@ -2390,3 +2390,27 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .czm-c li small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35;margin-top:3px}
 .czm figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
 .czm-util{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px}.czm-util span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}.czm-util em{font-style:normal;font-size:12.5px;padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
+
+/* 05 decisions: image cards, hover for before */
+.dds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dd{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:pointer;outline:none;transition:border-color .25s,transform .25s}
+.dd:hover,.dd:focus-visible,.dd.b{border-color:var(--accent);transform:translateY(-3px)}
+.dd-img{position:relative;aspect-ratio:16/10;background:#eef2f7;overflow:hidden}
+.dd-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;transition:opacity .45s,transform .6s}
+.dd-b{opacity:0;filter:saturate(.85)}
+.dd:hover .dd-b,.dd:focus-visible .dd-b,.dd.b .dd-b{opacity:1}
+.dd:hover .dd-a,.dd:focus-visible .dd-a,.dd.b .dd-a{opacity:0;transform:scale(1.03)}
+.dd-tag{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dd-tag b,.dd-tag i{font-style:normal;padding:4px 9px;border-radius:99px}
+.dd-tag b{background:#16a36a;color:#fff}
+.dd-tag i{display:none;background:#e5484d;color:#fff}
+.dd:hover .dd-tag b,.dd:focus-visible .dd-tag b,.dd.b .dd-tag b{display:none}
+.dd:hover .dd-tag i,.dd:focus-visible .dd-tag i,.dd.b .dd-tag i{display:inline-block}
+.dd-t{display:flex;align-items:baseline;gap:10px;padding:16px 18px 6px}
+.dd-n{font:700 13px ui-monospace,Menlo,monospace;color:var(--accent)}
+.dd-t h3{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.dd-ba{margin:0;padding:0 18px 18px 18px;display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.dd-ba s{color:var(--muted);text-decoration-color:#e5484d}
+.dd-ba b{font-weight:600;color:#3ccf8e}
+@media(max-width:900px){.dds{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.dds{grid-template-columns:1fr}}
