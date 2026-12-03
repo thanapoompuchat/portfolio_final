@@ -2369,3 +2369,24 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   .rx-goal{min-height:0}
   .rx-who{align-content:start}
 }
+
+/* Centralize sitemap diagram */
+.czm{margin:8px 0 24px}
+.czm-root{display:flex;justify-content:center;position:relative;padding-bottom:22px}
+.czm-root span{padding:10px 22px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:14px}
+.czm-root::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:22px;background:var(--line)}
+.czm-scroll{overflow-x:auto;padding-bottom:6px}
+.czm-row{display:grid;grid-template-columns:repeat(7,minmax(140px,1fr));gap:12px;position:relative;padding-top:22px;min-width:1040px}
+.czm-row::before{content:"";position:absolute;top:0;left:calc(100%/14);right:calc(100%/14);height:2px;background:var(--line)}
+.czm-c{position:relative}
+.czm-c::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:22px;background:var(--line)}
+.czm-g{display:flex;gap:8px;align-items:baseline;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 16%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));font-weight:600;font-size:13.5px}
+.czm-g span{font:600 11px ui-monospace,Menlo,monospace;color:var(--accent)}
+.czm-u .czm-g{background:var(--panel);border-style:dashed;border-color:var(--line)}
+.czm-c ul{list-style:none;margin:10px 0 0;padding:0 0 0 12px;display:grid;gap:8px;border-left:2px solid var(--line);margin-left:16px}
+.czm-c li{position:relative;padding:8px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:12.5px}
+.czm-c li::before{content:"";position:absolute;left:-14px;top:16px;width:12px;height:2px;background:var(--line)}
+.czm-c li b{display:block;font-weight:600;color:var(--fg)}
+.czm-c li small{display:block;color:var(--muted);font-size:11.5px;line-height:1.35;margin-top:3px}
+.czm figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+.czm-util{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px}.czm-util span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}.czm-util em{font-style:normal;font-size:12.5px;padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line)}
