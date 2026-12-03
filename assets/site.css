@@ -2249,3 +2249,23 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .rv-fix i{font-style:normal;color:var(--accent);font-weight:600;margin-right:6px}
 @media(max-width:900px){.rv{grid-template-columns:1fr}.rv-pin{width:24px;height:24px;font-size:11px}}
 .er-key{display:none}
+
+/* 01 review summary, no clicks */
+.rs{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:stretch}
+.rs-shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9edf3;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.rs-img{position:relative;max-height:560px;overflow:hidden}
+.rs-img img{display:block;width:100%;height:auto}
+.rs-c{position:absolute;left:var(--x);top:var(--y);transform:translate(-14px,-50%);display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:99px;background:#0e1624;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.rs-c.r{transform:translate(calc(-100% + 14px),-50%);flex-direction:row-reverse;padding:5px 5px 5px 12px}
+.rs-c b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e5484d;font:700 12px/1 ui-monospace,Menlo,monospace}
+.rs-side{display:grid;gap:12px;align-content:start}
+.rs-b{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.rs-bars{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rs-bars li{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:10px;font-size:13px}
+.rs-bars i{height:8px;border-radius:99px;background:linear-gradient(90deg,#e5484d var(--w),rgba(255,255,255,.06) var(--w))}
+.rs-bars b{text-align:right;font:600 13px ui-monospace,Menlo,monospace}
+.rs-big{display:flex;align-items:baseline;gap:12px;margin-top:6px}
+.rs-big b{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#ff7a7e}
+.rs-big span{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.rs{grid-template-columns:1fr}.rs-img{max-height:none}.rs-c{font-size:11px}}
+@media(max-width:600px){.rs-c{font-size:10.5px;gap:5px}.rs-c b{width:18px;height:18px;font-size:10px}.rs-c.r{--y:70%!important;--x:96%!important}.rs-c:not(.r){--x:6%!important}.rs-c:last-child{--y:90%!important;--x:40%!important}}
