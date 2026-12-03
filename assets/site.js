@@ -1052,3 +1052,67 @@
     p.addEventListener('pointerleave', function () { p.style.setProperty('--mx', 0); p.style.setProperty('--my', 0); });
   });
 })();
+
+/* Vibirs hero: waveform ribbons that shift colour with the mood and swell near the cursor */
+(function () {
+  var cv = document.querySelector('.vbw-bg'); if (!cv) return;
+  var hero = cv.parentElement, ctx = cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, dpr, mx = -1, my = -1, amp = 0, raf = 0, vis = true;
+  // moods: calm, happy, energetic, sad
+  var MOODS = [[[107,155,224],[94,214,201]], [[255,196,87],[255,138,101]], [[255,92,160],[176,108,255]], [[120,110,255],[107,155,224]]];
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = Math.min(hero.offsetHeight, Math.max(560, window.innerHeight));
+    cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function mix(a, b, t) { return [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }); }
+  function draw(now) {
+    var t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+    var ph = (t / 7) % MOODS.length, m0 = MOODS[Math.floor(ph)], m1 = MOODS[(Math.floor(ph) + 1) % MOODS.length];
+    var k = ph % 1; k = k < .7 ? 0 : (k - .7) / .3; k = k * k * (3 - 2 * k);
+    var cA = mix(m0[0], m1[0], k), cB = mix(m0[1], m1[1], k);
+    var target = mx < 0 ? 0 : 1; amp += (target - amp) * .05;
+    var mob = W < 700, cy = mob ? 96 : Math.min(250, H * .3), N = mob ? 5 : 7, step = mob ? 6 : 5, x0 = mob ? .35 : .5;
+    ctx.globalCompositeOperation = 'lighter';
+    for (var n = 0; n < N; n++) {
+      var f = n / (N - 1), col = mix(cA, cB, f);
+      var A = (mob ? 22 : 56) * (0.45 + 0.55 * Math.sin(f * Math.PI));
+      ctx.beginPath();
+      for (var x = 0; x <= W; x += step) {
+        var u = x / W;
+        var env = Math.pow(Math.sin(Math.min(1, Math.max(0, (u - x0) / (1 - x0))) * Math.PI), 1.4);
+        var near = mx < 0 ? 0 : Math.exp(-Math.pow((x - mx) / 180, 2)) * amp;
+        var y = cy + (n - (N - 1) / 2) * 7
+          + Math.sin(u * 9 + t * 1.3 + n * .55) * A * env * (1 + near * .9)
+          + Math.sin(u * 23 - t * 2.1 + n) * A * .25 * env
+          + Math.sin(u * 47 + t * 4 + n * 2) * near * env * 12;
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      var al = 0.16 + 0.22 * Math.sin(f * Math.PI), gr = ctx.createLinearGradient(W * (x0 - .12), 0, W * (x0 + .12), 0); gr.addColorStop(0, 'rgba(' + col + ',0)'); gr.addColorStop(1, 'rgba(' + col + ',' + al + ')'); ctx.strokeStyle = gr;
+      ctx.lineWidth = n === Math.floor(N / 2) ? 2 : 1.2;
+      ctx.shadowColor = 'rgba(' + col + ',.8)'; ctx.shadowBlur = 12;
+      ctx.stroke();
+    }
+    // equaliser dots along the base line
+    ctx.shadowBlur = 0;
+    var bars = mob ? 28 : 56, bw = W / bars;
+    for (var i = 0; i < bars; i++) {
+      var bx = i * bw + bw / 2, u2 = bx / W;
+      var e2 = Math.max(0, Math.sin(Math.min(1, Math.max(0, (u2 - x0) / (1 - x0))) * Math.PI));
+      var nr = mx < 0 ? 0 : Math.exp(-Math.pow((bx - mx) / 140, 2)) * amp;
+      if (e2 <= 0) continue; var hgt = (3 + (Math.sin(t * 3 + i * .9) * .5 + .5) * 12 * e2) * (1 + nr * 1.6);
+      var c2 = mix(cA, cB, u2);
+      ctx.fillStyle = 'rgba(' + c2 + ',' + (0.10 + 0.25 * e2 + nr * .3) + ')';
+      ctx.fillRect(bx - 1.5, cy + (mob ? 46 : 96) - hgt, 3, hgt);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    if (!reduce && vis) raf = requestAnimationFrame(draw);
+  }
+  size(); window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+  hero.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', function () { mx = -1; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis && !reduce) raf = requestAnimationFrame(draw); }).observe(hero);
+  draw(0);
+})();

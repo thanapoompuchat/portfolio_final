@@ -2502,3 +2502,8 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .fin-p img{will-change:transform}
 .fin-p img{max-width:none}
 @media (max-width:760px){.fin-br{display:none}}
+
+/* Vibirs hero: mood waveform background */
+.vbw-bg{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;display:block;
+  background:radial-gradient(40% 55% at 82% 18%,rgba(107,155,224,.16),transparent 70%),radial-gradient(35% 50% at 60% 60%,rgba(176,108,255,.10),transparent 70%);
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
