@@ -743,20 +743,19 @@
 (function () {
   var ro = document.querySelector('.ro'); if (!ro) return;
   var R = [
-    { x: 14, goal: 'See every airport in one place and pass problems to the right team in time.', do: 'Read-only views, alerts and hand-off. No gate controls.',
+    { x: 14, goal: 'See every airport. Pass problems on fast.', do: 'Read-only views, alerts and hand-off. No gate controls.',
       st: ['See one dashboard across all airports, to know the state of the whole system.', 'Receive national alerts, to respond to major incidents straight away.', 'Search a person across airports, to check a traveller’s history.'],
       f: [{ n: '', s: ['Log in', 'All airports overview', 'National alerts', 'Cross-airport search'], e: [['', 'Executive summary']] }] },
-    { x: 50, goal: 'Watch their airport or side, open the incident, act, and confirm the result.', do: 'Controls sit next to the state they change. Risky actions ask for a reason and are logged.',
+    { x: 50, goal: 'Open the incident, act, confirm.', do: 'Controls sit next to the state they change. Risky actions ask for a reason and are logged.',
       st: ['Pick a gate with an incident, to see what happened and deal with it.', 'See the passenger’s passport and biometric results, to decide whether to allow or refuse.', 'Review past logs, to check the team’s decisions (unit heads).'],
-      f: [{ n: 'Operation staff', s: ['Log in, pick site', 'Gate status for my side', 'Open the gate with an incident', 'Passport and biometrics'], e: [['ok', 'Pass: open the door'], ['bad', 'Fail: close, log incident']] },
-          { n: 'Admin / supervisor', s: ['Log in, pick site', 'Airport console', 'Gate status and alerts', 'Open, close or configure'], e: [['', 'Users and permissions'], ['', 'Special lanes, export']] }] },
-    { x: 86, goal: 'Keep nationality, visa and behaviour rules current, so the automated checks follow the latest policy.', do: 'One master-data template with validation, duplicate-code errors and a guard on deleting data in use.',
+      f: [{ n: 'Operation staff', s: ['Log in, pick site', 'Gate status for my side', 'Open the gate with an incident', 'Passport and biometrics'], e: [['ok', 'Pass: open the door'], ['bad', 'Fail: close, log incident']] }] },
+    { x: 86, goal: 'Keep visa and behaviour rules current.', do: 'One master-data template with validation, duplicate-code errors and a guard on deleting data in use.',
       st: ['Set visa rules per country, for arrivals.', 'Set behaviour rules (visa run, in-out, overstay) per country.', 'Log every change with a version.'],
       f: [{ n: '', s: ['Log in', 'Nationality list', 'Visa rules per country', 'Behaviour rules'], e: [['ok', 'Save with a version']] }] }
   ];
   var tabs = ro.querySelectorAll('.ro-roles button'), card = ro.querySelector('.ro-card'), line = ro.querySelector('.ro-line');
-  var goal = ro.querySelector('.ro-goal'), dO = ro.querySelector('.ro-do'), st = ro.querySelector('.ro-st'), fl = ro.querySelector('.ro-flow'), ft = ro.querySelector('.ro-ft'), play = ro.querySelector('.ro-play');
-  var cur = 0, fi = 0, step = -1, timer = null;
+  var goal = ro.querySelector('.ro-goal'), fl = ro.querySelector('.ro-flow'), ft = ro.querySelector('.ro-ft'), play = ro.querySelector('.ro-play');
+  var cur = 0, fi = 0, step = -1, timer = null, tour = true, tourT = 0;
   var esc = function (t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
   function setStep(k) {
     step = k;
@@ -773,26 +772,25 @@
   function run() {
     stop(); setStep(-1); var n = fl.querySelectorAll('li').length, k = -1;
     play.textContent = '■ Stop';
-    timer = setInterval(function () { k++; setStep(k); if (k >= n - 1) stop(); }, 650);
+    timer = setInterval(function () { k++; setStep(k); if (k >= n - 1) { stop(); if (tour) tourT = setTimeout(function () { if (tour) show((cur + 1) % R.length); }, 1600); } }, 650);
   }
   play.addEventListener('click', function () { timer ? stop() : run(); });
   function show(i, auto) {
     cur = i; fi = 0; stop();
     tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); });
     line.style.setProperty('--x', R[i].x + '%');
-    goal.textContent = R[i].goal; dO.textContent = R[i].do;
-    st.innerHTML = R[i].st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    goal.textContent = R[i].goal;
     ft.innerHTML = R[i].f.length > 1 ? R[i].f.map(function (f, j) { return '<button type="button" data-f="' + j + '" aria-pressed="' + (j === 0) + '">' + esc(f.n) + '</button>'; }).join('') : '';
     card.classList.remove('sw'); void card.offsetWidth; card.classList.add('sw');
     drawFlow();
     if (auto !== false) run();
   }
   ft.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; fi = +b.dataset.f; ft.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); drawFlow(); run(); });
-  tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { tour = false; clearTimeout(tourT); show(i); }); });
   show(0, false);
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: .5 }); io.observe(card); }
-  /* passenger */
-  var pax = ro.querySelector('.ro-pax'), pl = pax.querySelectorAll('.ro-pax-f li'), pt = null;
+  var pax = ro.querySelector('.ro-pax'); if (!pax) return;
+  var pl = pax.querySelectorAll('.ro-pax-f li'), pt = null;
   pax.querySelector('.ro-pax-b').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var r = b.dataset.r, k = -1, failAt = 3;
     clearInterval(pt); pax.removeAttribute('data-r'); pl.forEach(function (li) { li.classList.remove('on', 'x'); });

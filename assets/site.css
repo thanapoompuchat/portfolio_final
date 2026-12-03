@@ -2313,3 +2313,4 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .rq-bt b{color:var(--accent);font:600 12px ui-monospace,Menlo,monospace}
 .rq{height:210px}
 .rq-v .rp-ve i{height:18px}.rq-v .rp-ve div{padding:8px;gap:5px}.rq-v .rp-gate{height:140px;margin-top:6px}
+.ro .ro-goal{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em}
