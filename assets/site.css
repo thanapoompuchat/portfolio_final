@@ -2414,3 +2414,66 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .dd-ba b{font-weight:600;color:#3ccf8e}
 @media(max-width:900px){.dds{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.dds{grid-template-columns:1fr}}
+
+/* Centralize 06 · design system bento */
+.dsb{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-areas:"st st ty" "cl gt tb";gap:16px}
+.dsb-t{position:relative;min-width:0;background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 100%,#fff 3%),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px;overflow:hidden;transition:border-color .25s,transform .25s}
+.dsb-t:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.dsb-t::before{content:"";position:absolute;inset:-1px -1px auto;height:120px;background:radial-gradient(60% 100% at 0 0,color-mix(in srgb,var(--accent) 14%,transparent),transparent);pointer-events:none}
+.dsb-t header{position:relative;display:flex;align-items:baseline;gap:10px}
+.dsb-t header span{font:500 11px/1 var(--mono);color:var(--accent)}
+.dsb-t header b{font-size:15px;font-weight:600}
+.dsb-t header small{margin-left:auto;font:400 11px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.dsb-st{grid-area:st}.dsb-ty{grid-area:ty}.dsb-cl{grid-area:cl}.dsb-gt{grid-area:gt}.dsb-tb{grid-area:tb}
+.dsb .cz-st{flex:1;grid-template-columns:auto minmax(0,1fr);gap:28px}
+.dsb .cz-chips{gap:7px}
+.dsb .cz-type{grid-template-columns:1fr;gap:18px;flex:1;align-content:center}
+.dsb .cz-type p{margin:6px 0 0;font-size:22px;line-height:1.3}
+.dsb .cz-type .cz-mono{font-size:15px}
+.dsb .cz-tk{font:400 11px/1 var(--mono);color:var(--muted)}
+.dsb .cz-ramp{grid-template-columns:56px minmax(0,1fr);gap:10px}
+.dsb .cz-ramp>span{font-size:12px;font-weight:500;color:var(--muted)}
+.dsb .cz-ramp+.cz-ramp{margin-top:6px}
+.dsb .cz-strip{height:28px;border-radius:6px}
+.dsb .cz-sw code{font-size:9.5px}
+.dsb-gt{min-height:300px}
+.dsb .cg{max-width:none;flex:1;align-content:start}
+.dsb .cg-dlg{position:absolute;inset:56px 14px 14px;z-index:2;gap:10px;padding:16px;overflow:auto}
+.dsb .cg-dlg p{font-size:12.5px}
+.dsb .ts-r{grid-template-columns:.9fr 1.5fr 1fr;padding:10px 12px;font-size:13px}
+.dsb .ts-t{min-height:168px}
+@media (max-width:1000px){.dsb{grid-template-columns:1fr 1fr;grid-template-areas:"st st" "cl ty" "gt tb"}}
+@media (max-width:640px){.dsb{grid-template-columns:1fr;grid-template-areas:"st" "cl" "ty" "gt" "tb"}.dsb .cz-st{grid-template-columns:1fr;gap:16px}.dsb-t header small{display:none}}
+
+/* Centralize 07 · goals map */
+.gm{display:grid;gap:0}
+.gm-ns{position:relative;justify-self:center;text-align:center;padding:18px 28px;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 50%,var(--line));background:radial-gradient(120% 140% at 50% 0,color-mix(in srgb,var(--accent) 22%,transparent),var(--panel));box-shadow:0 0 40px -10px color-mix(in srgb,var(--accent) 50%,transparent)}
+.gm-ns .tiny{display:block;color:var(--accent);margin-bottom:6px}
+.gm-ns b{font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.01em}
+.gm-g{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:44px}
+.gm-g::before{content:"";position:absolute;top:22px;left:12.5%;right:12.5%;height:1px;background:var(--line);transform-origin:center;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) .1s}
+.gm-g::after{content:"";position:absolute;top:0;left:50%;width:1px;height:22px;background:var(--line)}
+.gm.in .gm-g::before{transform:none}
+.gm-c{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s,border-color .25s;transition-delay:calc(.35s + var(--i)*.1s)}
+.gm-c::before{content:"";position:absolute;top:-23px;left:50%;width:1px;height:22px;background:var(--line)}
+.gm.in .gm-c{opacity:1;transform:none}
+.gm-c:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.gm-d{align-self:flex-start;font:500 11px/1 var(--mono);color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);padding:5px 8px;border-radius:999px}
+.gm-c h3{margin:12px 0 0;font-size:16px;font-weight:600}
+.gm-n{margin:18px 0 0;display:flex;align-items:baseline;gap:8px}
+.gm-n b{font-size:clamp(40px,4.2vw,56px);line-height:.9;font-weight:700;letter-spacing:-.03em;color:#3DD598}
+.gm-n i{font-style:normal;font-size:15px;font-weight:600;color:#3DD598}
+.gm-m{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.4}
+.gm-was{margin:auto 0 0;padding-top:14px;font-size:12.5px;color:var(--muted)}
+.gm-was s{color:#FF7074;text-decoration-color:color-mix(in srgb,#FF7074 70%,transparent)}
+.gm-was::before{content:"Was ";font:400 11px var(--mono)}
+.gm-next{justify-self:center;margin:22px 0 0;display:flex;gap:10px;align-items:center;font-size:14px;padding:10px 16px;border:1px dashed var(--line);border-radius:999px}
+.gm-next .tiny{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.gm-c{opacity:1;transform:none;transition:none}.gm-g::before{transform:none;transition:none}}
+@media (max-width:900px){.gm-g{grid-template-columns:1fr 1fr}.gm-g::before{left:25%;right:25%}.gm-c:nth-child(n+3)::before{display:none}}
+@media (max-width:560px){.gm-ns{justify-self:stretch;padding:16px}.gm-g{grid-template-columns:1fr 1fr;gap:10px}.gm-c{padding:14px}.gm-n b{font-size:36px}.gm-c h3{font-size:14px}.gm-next{justify-self:stretch;font-size:13px}}
+.dsb .cg-log:empty::before{content:"Every open is logged here, with name and reason.";font:400 12px/1.5 var(--mono);color:var(--muted);display:block;padding:12px 14px;border:1px dashed var(--line);border-radius:10px}
+.gm-g::before{left:calc((100% - 48px)/8);right:calc((100% - 48px)/8)}
+@media (max-width:900px){.gm-g::before{left:calc((100% - 16px)/4);right:calc((100% - 16px)/4)}}
+@media (max-width:560px){.gm-g::before{left:calc((100% - 10px)/4);right:calc((100% - 10px)/4)}}
+@media (max-width:640px){.dsb{grid-template-areas:"st" "ty" "cl" "gt" "tb"}.dsb-gt{min-height:330px}}
