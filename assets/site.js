@@ -1036,3 +1036,19 @@
     c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.classList.toggle('b'); } });
   });
 })();
+
+/* Centralize finale: split mockups reveal + pointer parallax */
+(function () {
+  var s = document.querySelector('.fin-s'); if (!s) return;
+  if (!('IntersectionObserver' in window)) { s.classList.add('in'); }
+  else { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { s.classList.add('in'); io.disconnect(); } }, { threshold: .25 }); io.observe(s); }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  s.querySelectorAll('.fin-p').forEach(function (p) {
+    p.addEventListener('pointermove', function (e) {
+      var r = p.getBoundingClientRect();
+      p.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      p.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    });
+    p.addEventListener('pointerleave', function () { p.style.setProperty('--mx', 0); p.style.setProperty('--my', 0); });
+  });
+})();
