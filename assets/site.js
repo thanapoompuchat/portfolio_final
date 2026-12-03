@@ -1002,3 +1002,23 @@
   });
   pick(1);
 })();
+
+/* 02 flip cards: tap to flip, and a slow auto tour while in view */
+(function () {
+  var g = document.querySelector('.rq-g');
+  if (!g) return;
+  var cards = [].slice.call(g.querySelectorAll('.rq')), i = -1, t = 0, stopped = false;
+  function step() { if (i >= 0) cards[i].classList.remove('on'); i = (i + 1) % cards.length; cards[i].classList.add('on'); }
+  function stop() { stopped = true; clearInterval(t); cards.forEach(function (c) { c.classList.remove('on'); }); }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () { if (!stopped) stop(); c.classList.toggle('on'); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
+  });
+  g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !stopped) stop(); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(function (es) {
+    if (stopped) return;
+    clearInterval(t);
+    if (es[0].isIntersecting) { step(); t = setInterval(step, 2200); }
+  }, { threshold: .4 }).observe(g);
+})();

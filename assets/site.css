@@ -2286,3 +2286,30 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .mc-x{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .mc-x b{color:#ff7a7e;font-size:18px;margin-right:4px}
 @media(max-width:900px){.mcg{grid-template-columns:1fr 1fr}.mc-big .mc-img{aspect-ratio:16/10}}
+
+/* 02 flip cards */
+.rq{all:unset;display:block;perspective:1200px;height:230px;cursor:pointer;outline:none}
+.rq-in{position:relative;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.rq:hover .rq-in,.rq.on .rq-in,.rq:focus-visible .rq-in{transform:rotateY(180deg)}
+.rq-f,.rq-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.rq-b{transform:rotateY(180deg);border-color:var(--accent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),var(--panel))}
+.rq-f h3{font-size:19px;line-height:1.25;margin:0}
+.rq-f p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.rq-hint{margin-top:auto;font-size:12px;color:var(--accent);opacity:.8}
+.rq-v{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.rq-fx{font-size:12px;color:var(--muted)}
+.rq-v .rp-gate{height:160px}
+.rq-v .rp-gate span{transform:translate(-50%,-50%) scale(1);opacity:1;font-size:10.5px;padding:3px 6px}
+.rq-v .rp-gate span small{font-size:9px}
+.rq-v .rp-hub{font-size:12px;padding:7px 12px}
+.rq-v .rp-steps li{font-size:12px;padding:6px 9px}
+.rq-v .rp-noise{grid-template-columns:repeat(6,1fr);gap:6px}
+.rq-v .rp-noise i{height:30px}
+.rq-v .rp-big b{font-size:64px}
+.rq-v .rp-merge span,.rq-v .rp-merge b{font-size:12px}
+.rq-v .rp-matrix{grid-template-columns:repeat(14,1fr);gap:4px;max-height:130px;overflow:hidden}
+@media(max-width:560px){.rq{height:210px}}
+.rq-bt{font-size:12px;color:var(--muted);display:flex;gap:8px}
+.rq-bt b{color:var(--accent);font:600 12px ui-monospace,Menlo,monospace}
+.rq{height:210px}
+.rq-v .rp-ve i{height:18px}.rq-v .rp-ve div{padding:8px;gap:5px}.rq-v .rp-gate{height:140px;margin-top:6px}
