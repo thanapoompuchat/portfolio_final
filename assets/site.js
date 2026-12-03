@@ -804,7 +804,7 @@
 
 /* Centralize · 04 sitemap before / after */
 (function () {
-  var sm = document.querySelector('.sm'); if (!sm) return;
+  var sm = document.querySelector('.sm'); if (!sm || !sm.querySelector('.sm-seg')) return;
   var os = sm.querySelectorAll('.sm-o'), ls = sm.querySelectorAll('.sm-ol'), lab = sm.querySelector('.sm-st');
   sm.querySelector('.sm-seg').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; sm.dataset.v = b.dataset.v;
@@ -1115,4 +1115,111 @@
   hero.addEventListener('pointerleave', function () { mx = -1; });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis && !reduce) raf = requestAnimationFrame(draw); }).observe(hero);
   draw(0);
+})();
+
+/* Project hero backgrounds: one canvas, four project-specific effects */
+(function () {
+  var cv = document.querySelector('.fx-bg'); if (!cv) return;
+  var fx = cv.dataset.fx, hero = cv.parentElement, ctx = cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var acc = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#888';
+  var A = (function (h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; })(acc);
+  var W, H, dpr, mx = -1e4, my = -1e4, raf = 0, vis = true, items = [], mob, x0, last = 0;
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function side(x) { return Math.max(0, Math.min(1, (x / W - x0) / .22)); }
+  function near(x, y, r) { var d = Math.hypot(x - mx, y - my); return d > r ? 0 : 1 - d / r; }
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2); mob = window.innerWidth < 700; x0 = mob ? .25 : .42;
+    W = hero.clientWidth; H = Math.min(hero.offsetHeight, Math.max(560, window.innerHeight));
+    cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    items = []; var S, x, y;
+    if (fx === 'scan') { S = mob ? 22 : 26; for (y = 10; y < H; y += S) for (x = 10; x < W; x += S) items.push({ x: x, y: y, f: Math.random() < .035, t: -1e9 }); }
+    if (fx === 'tasks') { S = mob ? 30 : 40; for (y = 14; y < H; y += S) for (x = 12; x < W; x += S) items.push({ x: x, y: y, d: Math.random() < .08 ? 1 : 0, p: Math.random() < .12 ? 1 : 0, t: Math.random() * 9000 }); }
+    if (fx === 'net') { var n = mob ? 34 : 70; for (var i = 0; i < n; i++) items.push({ x: W * (x0 + Math.random() * (1 - x0 + .05)), y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() < .12 ? 3.2 : 1.8 }); }
+    if (fx === 'ripple') { S = mob ? 20 : 24; for (y = 10; y < H; y += S) for (x = 10; x < W; x += S) items.push({ x: x, y: y }); }
+  }
+  var waves = [];
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    var i, c, s, k;
+    if (fx === 'scan') {
+      // AI auditor: a scan line sweeps the layout, flagged cells light up and keep a marker
+      var sx = W * x0 + ((now / 4200) % 1.15) * W * (1 - x0 + .1);
+      for (i = 0; i < items.length; i++) {
+        c = items[i]; s = side(c.x); if (!s) continue;
+        var hit = Math.abs(c.x - sx) < 14; if (hit && c.f) c.t = now;
+        var age = (now - c.t) / 2600, ln = near(c.x, c.y, 160);
+        if (c.f && age < 1) {
+          var a = (1 - age) * s; ctx.strokeStyle = rgba(A, .9 * a); ctx.lineWidth = 1.2;
+          ctx.strokeRect(c.x - 8, c.y - 8, 16, 16); ctx.fillStyle = rgba(A, .25 * a); ctx.fillRect(c.x - 8, c.y - 8, 16, 16);
+        } else if (c.f && ln) { ctx.strokeStyle = rgba(A, .7 * ln * s); ctx.strokeRect(c.x - 7, c.y - 7, 14, 14); }
+        ctx.fillStyle = rgba(A, (hit ? .55 : .1 + ln * .4) * s);
+        ctx.fillRect(c.x - 1, c.y - 1, 2, 2);
+      }
+      var g = ctx.createLinearGradient(sx - 80, 0, sx, 0); g.addColorStop(0, rgba(A, 0)); g.addColorStop(1, rgba(A, .16 * side(sx)));
+      ctx.fillStyle = g; ctx.fillRect(sx - 80, 0, 80, H); ctx.fillStyle = rgba(A, .6 * side(sx)); ctx.fillRect(sx, 0, 1, H);
+    }
+    if (fx === 'tasks') {
+      // Employee portal: a board of tasks that tick themselves done; the cursor clears the ones it passes
+      for (i = 0; i < items.length; i++) {
+        c = items[i]; s = side(c.x); if (!s) continue;
+        if (!reduce && !c.d && Math.random() < .0006) { c.d = 1; c.t = now; }
+        if (!c.d && near(c.x, c.y, 50)) { c.d = 1; c.t = now; }
+        if (c.d && now - c.t > 6000 && Math.random() < .004) c.d = 0;
+        k = c.d ? Math.min(1, (now - c.t) / 350) : 0; var z = mob ? 6 : 7;
+        ctx.lineWidth = 1.2; ctx.strokeStyle = rgba(A, (.09 + .25 * k) * s);
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(c.x - z, c.y - z, z * 2, z * 2, 3) : ctx.rect(c.x - z, c.y - z, z * 2, z * 2); ctx.stroke();
+        if (c.d) {
+          ctx.fillStyle = rgba(A, .16 * k * s); ctx.fill();
+          ctx.strokeStyle = rgba(A, .55 * k * s); ctx.lineWidth = 1.6; ctx.beginPath();
+          ctx.moveTo(c.x - z * .5, c.y); ctx.lineTo(c.x - z * .1, c.y + z * .45 * Math.min(1, k * 2)); if (k > .5) ctx.lineTo(c.x - z * .1 + z * .7 * (k - .5) * 2, c.y + z * .45 - z * .9 * (k - .5) * 2); ctx.stroke();
+        } else if (c.p) { ctx.fillStyle = rgba(A, .3 * s); ctx.beginPath(); ctx.arc(c.x + z + 3, c.y - z, 2, 0, 7); ctx.fill(); }
+      }
+    }
+    if (fx === 'net') {
+      // Creators and lawyers: nodes drift and link; the cursor pulls in connections
+      for (i = 0; i < items.length; i++) {
+        c = items[i]; if (!reduce) { c.x += c.vx; c.y += c.vy; }
+        if (c.x < W * x0 || c.x > W) c.vx *= -1; if (c.y < 0 || c.y > H) c.vy *= -1;
+      }
+      var R = mob ? 90 : 130;
+      for (i = 0; i < items.length; i++) for (var j = i + 1; j < items.length; j++) {
+        var p = items[i], q = items[j], d = Math.hypot(p.x - q.x, p.y - q.y); if (d > R) continue;
+        ctx.strokeStyle = rgba(A, (1 - d / R) * .28 * Math.min(side(p.x), side(q.x))); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+      }
+      for (i = 0; i < items.length; i++) {
+        c = items[i]; s = side(c.x); var ln2 = near(c.x, c.y, 200);
+        if (ln2) { ctx.strokeStyle = rgba(A, .5 * ln2 * s); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(mx, my); ctx.stroke(); }
+        ctx.fillStyle = rgba(A, (c.r > 3 ? .75 : .45) * s); ctx.beginPath(); ctx.arc(c.x, c.y, c.r + ln2 * 1.5, 0, 7); ctx.fill();
+        if (c.r > 3) { ctx.strokeStyle = rgba(A, .25 * s); ctx.beginPath(); ctx.arc(c.x, c.y, 8 + Math.sin(now / 600 + i) * 2, 0, 7); ctx.stroke(); }
+      }
+    }
+    if (fx === 'ripple') {
+      // Sign to speech: a dot field (like tracked hand points) pushed by speech ripples; the cursor starts new ones
+      if (!reduce && now - last > 1800) { last = now; waves.push({ x: W * (x0 + .2 + Math.random() * (1 - x0 - .25)), y: H * (.15 + Math.random() * .5), t: now }); }
+      waves = waves.filter(function (w) { return now - w.t < 4000; });
+      for (i = 0; i < items.length; i++) {
+        c = items[i]; s = side(c.x); if (!s) continue;
+        var ox = 0, oy = 0, glow = 0;
+        for (var w = 0; w < waves.length; w++) {
+          var wv = waves[w], r = (now - wv.t) * .16, dx = c.x - wv.x, dy = c.y - wv.y, dd = Math.hypot(dx, dy) || 1, band = Math.exp(-Math.pow((dd - r) / 22, 2)) * (1 - (now - wv.t) / 4000);
+          ox += dx / dd * band * 6; oy += dy / dd * band * 6; glow += band;
+        }
+        var ln3 = near(c.x, c.y, 120);
+        ctx.fillStyle = rgba(A, Math.min(.85, .12 + glow * .7 + ln3 * .5) * s);
+        ctx.beginPath(); ctx.arc(c.x + ox, c.y + oy, 1.3 + glow * 1.6 + ln3 * 1.2, 0, 7); ctx.fill();
+      }
+    }
+    if (!reduce && vis) raf = requestAnimationFrame(draw);
+  }
+  var lastSpawn = 0;
+  hero.addEventListener('pointermove', function (e) {
+    var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+    if (fx === 'ripple' && performance.now() - lastSpawn > 500 && side(mx)) { lastSpawn = performance.now(); waves.push({ x: mx, y: my, t: lastSpawn }); }
+  });
+  hero.addEventListener('pointerleave', function () { mx = my = -1e4; });
+  size(); window.addEventListener('resize', function () { size(); if (reduce) draw(performance.now()); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis && !reduce) raf = requestAnimationFrame(draw); }).observe(hero);
+  draw(performance.now());
 })();
