@@ -2212,3 +2212,4 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .hx-bg { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; display: block; }
 .hx-bg { background: radial-gradient(45% 70% at 88% 100%, rgba(220,107,47,.16), transparent 70%), radial-gradient(45% 70% at 70% 0%, rgba(155,107,255,.18), transparent 70%); }
 .hx-bg { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.gt-bg { background: radial-gradient(45% 70% at 80% 0%, rgba(46,145,255,.16), transparent 70%); }

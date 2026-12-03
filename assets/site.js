@@ -874,7 +874,7 @@
 
 /* IEAT hero: hexagon grid from the IEAT logo, lit by the cursor and by estate "lights" */
 (function () {
-  var cv = document.querySelector('.hx-bg');
+  var cv = document.querySelector('.hx-bg:not(.gt-bg)');
   if (!cv) return;
   var hero = cv.parentElement, wrap = hero.querySelector('.wrap');
   var ctx = cv.getContext('2d');
@@ -911,6 +911,63 @@
       if (c.g > .02) { ctx.fillStyle = 'rgba(' + col + ',' + (c.g * .28 * fade) + ')'; ctx.fill(); }
       ctx.strokeStyle = 'rgba(' + (c.g > .05 ? col : [255, 255, 255]) + ',' + ((.06 + c.g * .5) * fade) + ')';
       ctx.lineWidth = 1; ctx.stroke();
+    }
+    if (!reduce && vis) raf = requestAnimationFrame(draw);
+  }
+  hero.addEventListener('pointermove', function (e) { var b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; });
+  hero.addEventListener('pointerleave', function () { mx = my = -9999; });
+  new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); } }).observe(cv);
+  window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+  size(); draw(0);
+})();
+
+/* Centralize hero: a control-room wall of gates, a scan beam and a few alerts */
+(function () {
+  var cv = document.querySelector('.gt-bg');
+  if (!cv) return;
+  var hero = cv.parentElement, wrap = hero.querySelector('.wrap');
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, dpr, S, cells = [], mx = -9999, my = -9999, raf = 0, vis = true;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = wrap.offsetTop + wrap.offsetHeight + 24;
+    cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = W < 700 ? 22 : 30; cells = [];
+    for (var y = 6; y < H; y += S) for (var x = 6; x < W; x += S) {
+      var r = Math.random();
+      cells.push({ x: x, y: y, g: 0, s: r < .012 ? 2 : (r < .03 ? 1 : 0), t: Math.random() * 6283 });
+    }
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  var COL = [[46, 145, 255], [245, 166, 35], [255, 77, 79]];
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    var beam = reduce ? -1 : ((now / 5200) % 1.3) * W;
+    for (var i = 0; i < cells.length; i++) {
+      var c = cells[i];
+      var fade = Math.min(1, Math.max(0, (c.x / W - (W < 700 ? .4 : .3)) / .45)) * Math.min(1, (H - c.y) / (H * .3) + .2);
+      if (fade <= 0) continue;
+      var d = Math.hypot(c.x - mx, c.y - my), near = Math.max(0, 1 - d / (S * 5));
+      var b = beam < 0 ? 0 : Math.max(0, 1 - Math.abs(c.x - beam) / (S * 2.5));
+      c.g += (Math.max(near, b * .7) - c.g) * .15;
+      var w = S - 8;
+      rr(c.x, c.y, w, w, 4);
+      if (c.s) {
+        var p = reduce ? .6 : .45 + .55 * Math.abs(Math.sin(now / (c.s === 2 ? 520 : 900) + c.t));
+        ctx.fillStyle = 'rgba(' + COL[c.s] + ',' + (p * .32 * fade) + ')'; ctx.fill();
+        ctx.strokeStyle = 'rgba(' + COL[c.s] + ',' + (p * .6 * fade) + ')';
+      } else {
+        if (c.g > .02) { ctx.fillStyle = 'rgba(' + COL[0] + ',' + (c.g * .3 * fade) + ')'; ctx.fill(); }
+        ctx.strokeStyle = 'rgba(' + (c.g > .05 ? COL[0] : [180, 200, 230]) + ',' + ((.07 + c.g * .5) * fade) + ')';
+      }
+      ctx.lineWidth = 1; ctx.stroke();
+    }
+    if (beam >= 0 && beam < W) {
+      var gr = ctx.createLinearGradient(beam - 80, 0, beam + 2, 0);
+      gr.addColorStop(0, 'rgba(46,145,255,0)'); gr.addColorStop(1, 'rgba(46,145,255,' + (.16 * Math.min(1, Math.max(0, (beam / W - .22) / .5))) + ')');
+      ctx.fillStyle = gr; ctx.fillRect(beam - 80, 0, 82, H);
     }
     if (!reduce && vis) raf = requestAnimationFrame(draw);
   }
