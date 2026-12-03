@@ -977,3 +977,28 @@
   window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
   size(); draw(0);
 })();
+
+/* 01 review explorer: pins on old screens, linked to findings */
+(function () {
+  var rv = document.querySelector('.rv');
+  if (!rv) return;
+  var tabs = rv.querySelectorAll('.rv-tabs button'), shots = rv.querySelectorAll('.rv-shot'), items = rv.querySelectorAll('.rv-f'), pins = rv.querySelectorAll('.rv-pin');
+  function screen(k) {
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.s === k); });
+    shots.forEach(function (s) { s.hidden = s.dataset.s !== k; });
+    items.forEach(function (i) { i.classList.toggle('dim', i.dataset.s !== k); });
+  }
+  function pick(n) {
+    var it = rv.querySelector('.rv-f[data-n="' + n + '"]');
+    screen(it.dataset.s);
+    items.forEach(function (i) { i.classList.toggle('on', i === it); });
+    pins.forEach(function (p) { p.classList.toggle('on', p.dataset.n === String(n)); });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { var f = rv.querySelector('.rv-f[data-s="' + t.dataset.s + '"]'); pick(f.dataset.n); }); });
+  pins.forEach(function (p) { p.addEventListener('click', function () { pick(p.dataset.n); }); });
+  items.forEach(function (i) {
+    i.addEventListener('click', function () { pick(i.dataset.n); });
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i.dataset.n); } });
+  });
+  pick(1);
+})();
