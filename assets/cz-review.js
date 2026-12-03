@@ -5,15 +5,15 @@
 window.CZ_REVIEW = {
 H: ["Visibility of system status","Match with the real world","User control and freedom","Consistency and standards","Error prevention","Recognition over recall","Flexibility and efficiency","Aesthetic and minimalist design","Recover from errors","Help and documentation"],
 P: {
- def: "“Default” button: reset, restore or reload?",
- dup: "No duplicate check before saving",
- fb: "No success or error feedback after saving",
- imp: "No impact warning before deactivating",
- conf: "No review step before a high-impact action",
+ def: "Vague “Default” button",
+ dup: "No duplicate check",
+ fb: "No save feedback",
+ imp: "No impact warning",
+ conf: "No review step",
  uns: "Unsaved edits can be lost",
- rule: "Format, limits or file rules not shown up front",
+ rule: "Rules not shown up front",
  dens: "Too much on one screen",
- ro: "Read-only first, edit on purpose (kept)"
+ ro: "Read-only first (kept)"
 },
 M: [
 {m:"Login", s:[{n:"Login", f:[

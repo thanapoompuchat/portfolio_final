@@ -639,7 +639,7 @@
   key.innerHTML = R.H.map(function (h, i) { return '<li><b>H' + (i + 1) + '</b>' + esc(h) + '</li>'; }).join('');
   /* patterns */
   var pc = {}; rows.forEach(function (r) { if (r.p) pc[r.p] = (pc[r.p] || 0) + 1; });
-  var pk = Object.keys(R.P).sort(function (a, b) { return (pc[b] || 0) - (pc[a] || 0); });
+  var pk = Object.keys(R.P).sort(function (a, b) { return (pc[b] || 0) - (pc[a] || 0); }).slice(0, 5);
   var pmax = Math.max.apply(null, pk.map(function (k) { return pc[k] || 0; }));
   pl.innerHTML = pk.map(function (k) { return '<button type="button" class="er-p' + (k === 'ro' ? ' kp' : '') + '" data-p="' + k + '" aria-pressed="false"><span>' + esc(R.P[k]) + '</span><b>' + (pc[k] || 0) + '</b><i style="--w:' + Math.round((pc[k] || 0) / pmax * 100) + '%"></i></button>'; }).join('');
   function count(mi, h) { var n = 0; rows.forEach(function (r) { if (r.mi === mi && r.t === st.mode && (h == null || r.h === h)) n++; }); return n; }

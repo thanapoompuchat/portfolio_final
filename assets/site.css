@@ -2248,3 +2248,4 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .rv-f.on .rv-fix{display:block}
 .rv-fix i{font-style:normal;color:var(--accent);font-weight:600;margin-right:6px}
 @media(max-width:900px){.rv{grid-template-columns:1fr}.rv-pin{width:24px;height:24px;font-size:11px}}
+.er-key{display:none}
