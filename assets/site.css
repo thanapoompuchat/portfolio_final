@@ -2314,3 +2314,27 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .rq{height:210px}
 .rq-v .rp-ve i{height:18px}.rq-v .rp-ve div{padding:8px;gap:5px}.rq-v .rp-gate{height:140px;margin-top:6px}
 .ro .ro-goal{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em}
+
+/* 03 card: goal on top, flow as a horizontal track */
+.ro-card{grid-template-columns:1fr;gap:22px;padding:clamp(22px,3vw,36px)}
+.ro .ro-goal{margin:4px 0 0}
+.ro-fh{display:none}
+.ro-play{display:none}
+.ro-r{position:relative}
+.ro .ro-flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.ro .ro-flow li{flex-direction:column;align-items:flex-start;gap:12px;padding:0;font-size:14px;line-height:1.35}
+.ro .ro-flow li > span{position:relative;z-index:2}
+.ro .ro-flow li:not(:last-child)::after{left:34px;right:-12px;top:15px;bottom:auto;width:auto;height:2px}
+.ro .ro-flow li:not(:last-child)::before{left:34px;top:15px;height:2px;width:0;transition:width .5s ease}
+.ro .ro-flow li.done:not(:last-child)::before{height:2px;width:calc(100% - 22px)}
+.ro .ro-flow li > :not(span){padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%;box-sizing:border-box;transition:border-color .3s,background .3s}
+.ro .ro-flow li.cur > :not(span){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+.ro .ro-flow .ro-end-s{flex-direction:column;padding:0!important;border:0!important;background:none!important;gap:6px}
+.ro .ro-flow em{display:block;padding:10px 12px;font-size:13px}
+@media(max-width:760px){
+  .ro .ro-flow{grid-auto-flow:row}
+  .ro .ro-flow li{flex-direction:row;align-items:center}
+  .ro .ro-flow li:not(:last-child)::after,.ro .ro-flow li:not(:last-child)::before{display:none}
+}
+.ro .ro-flow li > p{margin:0}
+.ro .ro-flow em{padding:12px 14px;font-size:14px;line-height:1.35;font-weight:500}.ro .ro-flow em.ok,.ro .ro-flow em.bad{font-weight:600}

@@ -763,7 +763,7 @@
   }
   function drawFlow() {
     var f = R[cur].f[fi];
-    fl.innerHTML = f.s.map(function (x, j) { return '<li><span>' + (j + 1) + '</span>' + esc(x) + '</li>'; }).join('') +
+    fl.innerHTML = f.s.map(function (x, j) { return '<li><span>' + (j + 1) + '</span><p>' + esc(x) + '</p></li>'; }).join('') +
       '<li><span>' + (f.s.length + 1) + '</span><div class="ro-end-s">' + f.e.map(function (e) { return '<em class="' + e[0] + '">' + esc(e[1]) + '</em>'; }).join('') + '</div></li>';
     fl.querySelectorAll('li').forEach(function (li, j) { li.addEventListener('click', function () { stop(); setStep(j); }); });
     setStep(-1);
