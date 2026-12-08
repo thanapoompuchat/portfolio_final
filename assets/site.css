@@ -2977,3 +2977,4 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 @media (max-width: 760px) { .vbw-box { width: max(150cqw, 96cqh); } .vbw-bl p { white-space: normal; } }
 .vbw-box { width: max(86cqw, 100cqh); -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, rgba(0,0,0,.55) 72%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, rgba(0,0,0,.55) 72%, transparent 100%); }
 @media (max-width: 760px) { .vbw-box { width: max(150cqw, 96cqh); } }
+.vbw-word { -webkit-text-stroke: 0; color: #fff; filter: url(#vbw-ol); }
