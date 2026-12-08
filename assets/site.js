@@ -1284,3 +1284,13 @@
     f.reset(); ['fn', 'ln', 'em'].forEach(function (n) { check(n, false); }); btn.disabled = true;
   });
 })();
+
+/* BeTask finale matrix: stagger + row/column highlight */
+(function () {
+  var m = document.querySelector('.fx-m'); if (!m) return;
+  [].forEach.call(m.querySelectorAll('tbody tr'), function (tr, r) { [].forEach.call(tr.querySelectorAll('td[data-c]'), function (td, c) { td.style.setProperty('--d', r + c); }); });
+  function clear() { m.classList.remove('dim'); [].forEach.call(m.querySelectorAll('.hl'), function (e) { e.classList.remove('hl'); }); }
+  [].forEach.call(m.querySelectorAll('tbody tr'), function (tr) { tr.addEventListener('mouseenter', function () { clear(); m.classList.add('dim'); tr.classList.add('hl'); }); });
+  [].forEach.call(m.querySelectorAll('.fx-c'), function (th) { th.addEventListener('mouseenter', function () { clear(); m.classList.add('dim'); th.classList.add('hl'); [].forEach.call(m.querySelectorAll('td[data-c="' + th.dataset.c + '"]'), function (td) { td.classList.add('hl'); }); }); });
+  m.addEventListener('mouseleave', clear);
+})();

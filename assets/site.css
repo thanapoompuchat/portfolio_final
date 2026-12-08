@@ -2771,3 +2771,43 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 
 .bt-next { margin-top: 16px; display: flex; align-items: baseline; gap: 18px; padding: 18px 22px; border: 1px dashed var(--accent); border-radius: 16px; }
 .bt-next .tiny { color: var(--accent); white-space: nowrap; } .bt-next p { margin: 0; font-size: 17px; }
+
+/* BeTask finale: editorial problem x fix matrix */
+.fx { background: #fff; color: #111; padding: clamp(70px,9vw,130px) 0 clamp(60px,7vw,100px); margin-top: 40px; }
+.fx-t { margin: 0; font-size: clamp(72px,13vw,200px); line-height: .84; letter-spacing: -.055em; font-weight: 400; }
+.fx-ss { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; margin: 34px 0 0 auto; width: min(560px,100%); font-size: 13px; }
+.fx-ss i { height: 1px; background: #bbb; transform: scaleX(0); transform-origin: left; transition: transform 1s .2s cubic-bezier(.2,.8,.2,1); }
+.fx-ss.in i { transform: scaleX(1); }
+.fx-ss b { font-weight: 400; font-size: clamp(26px,2.6vw,36px); line-height: 1.05; letter-spacing: -.02em; display: grid; }
+.fx-ss small { font-size: 11px; color: #999; letter-spacing: 0; margin-top: 8px; }
+.fx-scroll { margin-top: 70px; overflow-x: auto; }
+.fx-m { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 12.5px; }
+.fx-m th, .fx-m td { padding: 0; }
+.fx-l { text-align: left; font-weight: 400; text-transform: uppercase; font-size: 11.5px; letter-spacing: .02em; padding: 0 12px 10px 0 !important; vertical-align: bottom; }
+.fx-qh { text-align: right; }
+.fx-c { width: 12%; text-align: center; font-weight: 500; font-size: 12px; line-height: 1.2; padding: 0 6px 10px !important; vertical-align: bottom; cursor: default; transition: color .2s; }
+.fx-c span { display: block; font: 500 11px "JetBrains Mono", monospace; color: #999; margin-bottom: 6px; }
+.fx-m tbody tr { border-top: 1px solid #e6e6e6; transition: background .2s; }
+.fx-m tbody tr.gs { border-top: 1px solid #111; }
+.fx-g { text-align: left; vertical-align: top; font-weight: 400; text-transform: uppercase; font-size: 12px; padding: 10px 12px 0 0 !important; width: 15%; }
+.fx-f { text-align: left; font-weight: 400; padding: 9px 12px 9px 0 !important; white-space: nowrap; width: 22%; }
+.fx-m td.y, .fx-m td.n { text-align: center; font-size: 15px; font-weight: 500; border-left: 2px solid #fff; transition: background .25s, color .25s, opacity .25s, transform .4s; }
+.fx-m td.y { background: #dff3e1; color: #1f8a4c; }
+.fx-m td.n { background: #fbe3e1; color: #d77a72; }
+.fx-q { text-align: right; padding-left: 12px !important; font-size: 11px; font-weight: 600; color: #8ab08f; white-space: nowrap; }
+.fx-m tfoot td { padding-top: 10px !important; }
+.fx-m tfoot td[data-c] { text-align: center; font-weight: 600; font-size: 13px; background: #e7e9f8; padding: 8px 0 !important; border-left: 2px solid #fff; }
+.fx-m.dim td.y, .fx-m.dim td.n { opacity: .25; }
+.fx-m.dim tr.hl td.y, .fx-m.dim tr.hl td.n, .fx-m.dim td.hl { opacity: 1; }
+.fx-m tbody tr.hl { background: #f6f6f6; }
+.fx-c.hl { color: #1f8a4c; }
+.fx-scroll.reveal .fx-m td.y, .fx-scroll.reveal .fx-m td.n { transform: scale(.6); opacity: 0; }
+.fx-scroll.reveal.in .fx-m td.y, .fx-scroll.reveal.in .fx-m td.n { transform: none; opacity: 1; transition-delay: calc(var(--d, 0) * 30ms); }
+.fx-scroll.reveal.in .fx-m.dim td.y, .fx-scroll.reveal.in .fx-m.dim td.n { opacity: .25; transition-delay: 0s; }
+.fx-scroll.reveal.in .fx-m.dim tr.hl td.y, .fx-scroll.reveal.in .fx-m.dim tr.hl td.n, .fx-scroll.reveal.in .fx-m.dim td.hl { opacity: 1; }
+.fx-foot { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: start; margin-top: 80px; font-size: 13px; }
+.fx-foot b { font-weight: 400; font-size: clamp(20px,2vw,26px); text-transform: uppercase; letter-spacing: -.01em; grid-column: 2; }
+.fx-foot p { grid-column: 2; margin: 14px 0 0; color: #999; line-height: 1.5; font-size: 14px; }
+.fx-foot p em { font-style: normal; color: #111; font-size: 17px; }
+.fx-foot .fx-ar { grid-column: 3; grid-row: 1; text-align: right; }
+@media (max-width: 760px) { .fx-ss { margin-left: 0; } .fx-foot { grid-template-columns: 1fr auto; } .fx-foot b, .fx-foot p { grid-column: 1 / -1; } .fx-foot .fx-ar { grid-column: 2; } }
