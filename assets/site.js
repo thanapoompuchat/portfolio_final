@@ -1244,10 +1244,43 @@
   if (bd && key) {
     var pins = [].slice.call(bd.querySelectorAll('.bd-pin')), items = [].slice.call(key.querySelectorAll('li'));
     function show(n) { bd.dataset.h = n; pins.forEach(function (p) { p.classList.toggle('on', p.dataset.n === n); }); items.forEach(function (li) { li.classList.toggle('on', li.dataset.n === n); }); }
+    bd.__show = show;
     pins.forEach(function (p) { p.addEventListener('click', function () { show(p.dataset.n); }); p.addEventListener('mouseenter', function () { show(p.dataset.n); }); });
     items.forEach(function (li) { li.addEventListener('click', function () { show(li.dataset.n); }); li.addEventListener('mouseenter', function () { show(li.dataset.n); }); });
     show('1');
     var t = bd.querySelector('.bd-time');
     if (t) { var tick = function () { var d = new Date(); t.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }; tick(); setInterval(tick, 15000); }
   }
+})();
+
+/* BeTask: log filter + add-admin form */
+(function () {
+  var chips = document.querySelector('.bd-chips');
+  if (chips) chips.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(chips.children, function (c) { c.classList.toggle('on', c === b); });
+    [].forEach.call(document.querySelectorAll('.bd-log tbody tr'), function (r) { r.classList.toggle('hide', b.dataset.f !== 'all' && r.dataset.s !== b.dataset.f); });
+    var bd = document.querySelector('.bd'); if (bd && bd.__show) bd.__show('1');
+  });
+  var f = document.querySelector('.af'); if (!f) return;
+  var taken = ['johndoe@example.com'], btn = f.querySelector('.af-b'), ok = f.querySelector('.af-ok');
+  var msgs = { fn: '*Only alphabets are allowed, no special characters.', ln: '*Only alphabets are allowed, no special characters.', em: '*Must follow email format and cannot be a duplicate.' };
+  function check(n, show) {
+    var i = f.elements[n], v = i.value.trim(), s = f.querySelector('small[data-for="' + n + '"]'), lab = i.parentNode, err = '';
+    if (n === 'em') { if (v && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) err = 'That isn’t an email format yet.'; else if (taken.indexOf(v.toLowerCase()) > -1) err = 'This email is already an admin.'; }
+    else if (v && !/^[A-Za-z]+$/.test(v)) err = 'Letters only. Remove numbers, spaces or symbols.';
+    var good = v && !err;
+    s.textContent = err || (good ? '✓ Looks good' : msgs[n]);
+    s.className = err ? 'bad' : (good ? 'good' : '');
+    if (show !== false) { lab.classList.remove('bad'); if (err) { void lab.offsetWidth; lab.classList.add('bad'); } }
+    return good;
+  }
+  function all() { return ['fn', 'ln', 'em'].map(function (n) { return check(n, false); }).every(Boolean); }
+  ['fn', 'ln', 'em'].forEach(function (n) { f.elements[n].addEventListener('input', function () { ok.textContent = ''; var e = check(n); btn.disabled = !all(); check(n); }); });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); if (!all()) return;
+    var em = f.elements.em.value.trim().toLowerCase(); taken.push(em);
+    ok.textContent = '✓ ' + f.elements.fn.value.trim() + ' ' + f.elements.ln.value.trim() + ' was added as an admin.';
+    f.reset(); ['fn', 'ln', 'em'].forEach(function (n) { check(n, false); }); btn.disabled = true;
+  });
 })();
