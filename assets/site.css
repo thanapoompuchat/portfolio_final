@@ -2969,3 +2969,11 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
   .vbw-bl p { font-size: 14px; }
 }
 @media (min-width: 761px) { .vbw-word { font-size: clamp(56px,6.6vw,128px); letter-spacing: .14em; } }
+/* Vibris finale tweaks: outline wordmark, one-line subline, zoomed-out water */
+.vbw-word { background: none; -webkit-text-stroke: 1px rgba(234,242,255,.45); text-shadow: none; font-weight: 200; }
+.vbw-bl p { max-width: none; white-space: nowrap; }
+.vbw-box { width: max(74cqw, 92cqh); -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+.vbw-shade { background: linear-gradient(transparent 65%, rgba(3,5,9,.7)); }
+@media (max-width: 760px) { .vbw-box { width: max(150cqw, 96cqh); } .vbw-bl p { white-space: normal; } }
+.vbw-box { width: max(86cqw, 100cqh); -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, rgba(0,0,0,.55) 72%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, rgba(0,0,0,.55) 72%, transparent 100%); }
+@media (max-width: 760px) { .vbw-box { width: max(150cqw, 96cqh); } }
