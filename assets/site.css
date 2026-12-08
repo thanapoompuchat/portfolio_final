@@ -2574,3 +2574,28 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .ar-row .ar-shot{margin:0}
 .ar-row .an{grid-template-columns:1fr;gap:18px;margin:0}
 @media (max-width:860px){.ar-row,.ar-row.rev{grid-template-columns:1fr}.ar-row.rev .an{order:0}}
+
+/* CultureAI · brand finale */
+.cb{padding:clamp(48px,7vw,110px) 0 clamp(32px,4vw,60px)}
+.cb-g{display:grid;grid-template-columns:1fr 1.25fr;grid-template-areas:"w w" "m p";gap:12px}
+.cb-g>div{border-radius:22px;overflow:hidden;position:relative}
+.cb-logo{display:block;aspect-ratio:1;background:currentColor;-webkit-mask:url(../images/cultureai/logo.png) center/contain no-repeat;mask:url(../images/cultureai/logo.png) center/contain no-repeat}
+.cb-word{grid-area:w;min-height:clamp(220px,30vw,400px);background:#2de2c9;color:#062a2a;display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,22px)}
+.cb-word .cb-logo{width:clamp(56px,7vw,104px)}
+.cb-word b{font-size:clamp(48px,8vw,124px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.cb-word em{font-style:normal;color:#0d4fa8}
+.cb-word small{align-self:flex-end;margin-bottom:clamp(54px,8.5vw,140px);font-size:clamp(12px,1.2vw,17px);font-weight:500;max-width:9ch;line-height:1.15}
+.cb-mark{grid-area:m;aspect-ratio:4/3;background:#0f2a2c;color:#2de2c9;display:grid;place-items:center}
+.cb-mark .cb-logo{width:34%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.cb-mark:hover .cb-logo{transform:rotate(-24deg) scale(1.06)}
+.cb-photo{grid-area:p;aspect-ratio:4/3;background:#04110f}
+.cb-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%;filter:grayscale(1) contrast(1.15) brightness(.85);mix-blend-mode:luminosity;opacity:.85}
+.cb-photo::before{content:"";position:absolute;inset:0;background:#2de2c9;mix-blend-mode:multiply;z-index:1;opacity:.9}
+.cb-photo svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;fill:none;stroke:#e9fffb;stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s cubic-bezier(.6,0,.2,1) .3s}
+.cb-photo.in svg{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.cb-photo svg{stroke-dashoffset:0;transition:none}}
+@media (max-width:700px){.cb-g{grid-template-columns:1fr;grid-template-areas:"w" "m" "p"}.cb-word{flex-wrap:wrap;padding:40px 20px}.cb-word small{align-self:center;margin:0;max-width:none;width:100%;text-align:center}}
+.cb-mark,.cb-photo{aspect-ratio:auto;height:clamp(260px,33vw,480px)}
+.cb-word small{margin-bottom:clamp(30px,4.6vw,72px)}
+@media (max-width:700px){.cb-mark,.cb-photo{height:auto;aspect-ratio:4/3}.cb-word small{margin:0}}
+@media (min-width:701px){.cb-word small{align-self:center;margin:0;transform:translateY(clamp(16px,2.2vw,34px))}}
