@@ -2524,3 +2524,8 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 @media (max-width:600px){.bar nav{gap:14px;align-items:center}.bar nav a.nav-cv{padding:6px 10px}.bar nav a.nav-cv span{display:none}}
 @media (max-width:380px){.bar .wrap>a:first-child{font-size:10px;letter-spacing:.08em}}
 .gm-how{margin:8px 0 0;font:400 11px/1.4 var(--mono);color:var(--accent)}
+
+/* CultureAI hero mockup */
+.ai-hero{margin:clamp(28px,4vw,48px) 0 0;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#050807;box-shadow:0 40px 90px -40px rgba(61,213,180,.35)}
+.ai-hero img{width:100%;height:100%;object-fit:cover;object-position:52% 55%;display:block}
+@media (max-width:700px){.ai-hero{aspect-ratio:4/3;border-radius:16px}}
