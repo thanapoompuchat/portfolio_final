@@ -23,21 +23,41 @@
   <div class="meta"><div><b>Role</b>Solo UX/UI designer</div><div><b>Type</b>Mobile app · AI</div><div><b>Year</b>2024</div><div><b>Scope</b>20+ screens, 5 tabs</div></div>
   <figure class="vbk reveal"><img src="../images/vibirs/keyvisual.jpg" srcset="../images/vibirs/keyvisual-1200.jpg 1200w, ../images/vibirs/keyvisual.jpg 2400w" sizes="(max-width: 700px) 100vw, 1200px" alt="Vibris key visual: the player screen on a phone, with the tagline Tune Into Your Emotions" width="2400" height="1601"></figure>
 </div></section>
-<section class="slide side"><div class="wrap">
+<section class="slide side" id="vb-problem"><div class="wrap">
   <div><span class="label">01 · Problem</span><h2>Streaming asks what you want. Not how you feel.</h2><p class="sub">Music apps are built around search and taste. But when you are tired, stressed or unfocused, choosing a song is one more decision, and the app has no idea what state you are in.</p></div>
   <div><div class="content"><blockquote class="vb-quote reveal">The product doesn’t ask “what song do you want?” first. It asks “what state are you in?” and lets music be the answer.</blockquote></div><div class="content"><div class="list two reveal"><div><b>Decision fatigue</b><p>Endless choice makes it harder to start listening when you need it most.</p></div><div><b>Blind to mood</b><p>Recommendations follow past plays, not how the listener feels today.</p></div><div><b>No reflection</b><p>Listeners can’t see how music affects their week.</p></div></div></div></div>
 </div></section>
-<section class="slide"><div class="wrap">
-  <span class="label">02 · Process</span>
-  <h2>How I worked</h2><p class="sub">Understand the goal, research the people, shape the structure, then refine.</p>
-  <div class="content"><div class="flow reveal" style="--cols:4"><div><b>01</b><span>Understanding the goal · objectives and user needs</span></div><div><b>02</b><span>Research · personas for who listens and why</span></div><div><b>03</b><span>Functional design · user flows and structure</span></div><div><b>04</b><span>Iterate and refine · design, test, improve</span></div></div></div>
+<section class="vbd-strip"><div class="wrap"><ol class="vbd-ph reveal">
+  <li><span>Problem</span><p>Choosing a song is one more decision when you are already tired.</p></li>
+  <li><span>Insight</span><p>People know how they feel before they know what they want to hear.</p></li>
+  <li class="hmw"><span>How might we</span><p>let a feeling, not a search, start the music?</p></li>
+</ol></div></section>
+<section class="slide vbd"><div class="wrap">
+  <span class="label">02 · Design thinking</span>
+  <h2>Two diamonds, one question</h2><p class="sub">Open up to understand, narrow down to decide. Twice. Tap a stage.</p>
+  <div class="content vbd-g reveal">
+    <div class="vbd-dia">
+      <svg viewBox="0 0 1000 300" aria-hidden="true"><path class="d1" d="M20 150 L260 30 L500 150 L260 270 Z"/><path class="d2" d="M500 150 L740 30 L980 150 L740 270 Z"/><path class="ax" d="M0 150 H1000"/></svg>
+      <button data-s="0" style="--x:13%"><b>Discover</b><small>diverge</small></button>
+      <button data-s="1" style="--x:37%"><b>Define</b><small>converge</small></button>
+      <button data-s="2" style="--x:63%"><b>Develop</b><small>diverge</small></button>
+      <button data-s="3" style="--x:87%"><b>Deliver</b><small>converge</small></button>
+      <span class="vbd-q">“What state are you in?”</span>
+    </div>
+    <div class="vbd-panels">
+      <article data-s="0"><span class="tiny">01 · Discover</span><h3>Understand the goal and the people</h3><ul><li>Objectives and user needs for a mood-led music app</li><li>Personas for who listens, and why</li><li>Three problems: decision fatigue, blind to mood, no reflection</li></ul><a href="#vb-problem">See the problem ↑</a></article>
+      <article data-s="1" hidden><span class="tiny">02 · Define</span><h3>Reframe the question</h3><ul><li>From “what song do you want?” to “what state are you in?”</li><li>Five principles to judge every screen: mood first, low friction, human language, private by default, feedback loop</li></ul><a href="#vb-principles">See the principles ↓</a></article>
+      <article data-s="2" hidden><span class="tiny">03 · Develop</span><h3>Shape the structure</h3><ul><li>User flows and a five-tab structure, with mood in three places</li><li>Grey wireframes for every tab before any colour</li><li>A mood listening loop that learns each session</li></ul><a href="#vb-ia">See the structure ↓</a></article>
+      <article data-s="3" hidden><span class="tiny">04 · Deliver</span><h3>Design, test, improve</h3><ul><li>20+ hi-fi screens on dark surfaces with one decision colour</li><li>Analytics with a date filter and an AI-written summary</li><li>Iterate: design, test, improve</li></ul><a href="#vb-hifi">See wireframe to hi-fi ↓</a></article>
+    </div>
+  </div>
 </div></section>
-<section class="slide"><div class="wrap">
+<section class="slide" id="vb-ia"><div class="wrap">
   <span class="label">03 · Information architecture</span>
   <h2>Five tabs, with mood at the centre</h2><p class="sub">Quick sign-in through Google or Apple ID gets people listening fast. Inside, mood shows up in three places: the home screen, search and analytics.</p>
   <div class="content"><div class="vb-ia reveal"><div class="vb-on"><span class="tiny">Onboarding</span><div class="vb-q">Have an account?</div><div class="vb-br"><div><span class="tiny">No · Sign up</span><i>Google / Apple ID</i><i>Username, email, password</i></div><div><span class="tiny">Yes · Log in</span><i>Google / Apple ID</i><i>Username, password</i></div></div></div><div class="vb-tabs"><span class="tiny vb-main">Main app · 5 tabs</span><div class="vb-col"><b>Topical</b><ul><li class=hi>Select mood today</li><li>Recommended albums</li><li>Recommended bands</li><li>Curated mixes</li><li>New releases</li><li>Recent tracks</li></ul></div><div class="vb-col"><b>Search</b><ul><li class=hi>Feel Your Way</li><li>Categories</li><li>Recently searched</li></ul></div><div class="vb-col"><b>Analytics</b><ul><li class=hi>Mood trends over time</li><li class=hi>Top moods &amp; habits</li><li>Most played genres</li><li>Most played artists</li><li>Most played albums</li><li>Listening habits</li><li>Impact of music</li><li>Weekly summary</li></ul></div><div class="vb-col"><b>For You</b><ul><li>Playlists</li><li>Liked tracks</li><li>Albums</li><li>Following</li></ul></div><div class="vb-col"><b>Profile</b><ul><li>Settings</li><li>Account</li></ul></div></div><p class="vb-key"><span></span>Mood features, highlighted</p></div></div>
 </div></section>
-<section class="slide vbx"><div class="wrap">
+<section class="slide vbx" id="vb-hifi"><div class="wrap">
   <span class="label">04 · Wireframe to hi-fi</span>
   <h2>Same structure, a new mood</h2><p class="sub">Every screen started as a grey wireframe. Drag the line to see what changed.</p>
   <div class="content vbx-g reveal">
@@ -63,16 +83,24 @@
   <div><span class="label">06 · Analytics</span><h2>Your week, by mood</h2><p class="sub">The Analytics tab turns listening into a mood breakdown with a date filter and an AI-written summary, so listeners can reflect, not just consume.</p></div>
   <div><div class="content"><div class="vb-moods reveal"><div><i style="background:#bfe9f0"></i><b>Happy</b><span class="vb-pc">36.4%</span><span class="vb-bar"><s style="--w:100.0%;background:#bfe9f0"></s></span><p>The main mood. Upbeat, everyday listening.</p></div><div><i style="background:#e8f6f8"></i><b>Motivated</b><span class="vb-pc">22.7%</span><span class="vb-bar"><s style="--w:62.4%;background:#e8f6f8"></s></span><p>Work sessions and high-energy routines.</p></div><div><i style="background:#3b5a8f"></i><b>Calm</b><span class="vb-pc">18.2%</span><span class="vb-bar"><s style="--w:50.0%;background:#3b5a8f"></s></span><p>Late evenings, focus time, low stimulation.</p></div><div><i style="background:#5b82e6"></i><b>Energetic</b><span class="vb-pc">13.6%</span><span class="vb-bar"><s style="--w:37.4%;background:#5b82e6"></s></span><p>Workouts and commutes.</p></div><div><i style="background:#2a3f73"></i><b>Romantic</b><span class="vb-pc">9.1%</span><span class="vb-bar"><s style="--w:25.0%;background:#2a3f73"></s></span><p>Smaller, social moments.</p></div></div></div></div>
 </div></section>
-<section class="slide"><div class="wrap">
+<section class="slide" id="vb-principles"><div class="wrap">
   <span class="label">07 · Principles</span>
-  <h2>Designed with empathy</h2><p class="sub">Five rules that guided every screen.</p>
-  <div class="content"><div class="cards reveal" style="--cols:5"><div class="card"><span class="k">01</span><h4>Mood first</h4><p>Feeling is the entry point, before genre or artist.</p></div><div class="card"><span class="k">02</span><h4>Low friction</h4><p>One tap from mood to music. No search needed.</p></div><div class="card"><span class="k">03</span><h4>Human language</h4><p>Labels like “Calm” and “Feel Your Way”, not “Low BPM”.</p></div><div class="card"><span class="k">04</span><h4>Private by default</h4><p>Mood history is personal data and stays with the listener.</p></div><div class="card"><span class="k">05</span><h4>Feedback loop</h4><p>Small check-ins make the next recommendation better.</p></div></div></div><div class="content"><div class="vb-sys reveal"><div class="vb-sw"><i style="background:#0a0a0a"></i><i style="background:#161616"></i><i style="background:#4877ae"></i></div><p><b>One decision colour.</b> Dark neutral surfaces keep the focus on artwork. A single blue, #4877AE, marks every primary action, so the next step is always obvious.</p></div></div><div class="content"><div class="stats reveal" style="--cols:5"><div><b>5</b><span>Main tabs</span></div><div><b>3</b><span>Sign-in paths</span></div><div><b>7</b><span>Home sections</span></div><div><b>8+</b><span>Analytics views</span></div><div><b>20+</b><span>Screens</span></div></div></div>
+  <h2>Designed with empathy</h2><p class="sub">Five rules that guided every screen. Flip one to see it in the app.</p>
+  <div class="content"><div class="vbp reveal"><button class="vbp-c" aria-pressed="false"><span class="vbp-in"><span class="vbp-f"><span class="k">01</span><h4>Mood first</h4><p>Feeling is the entry point, before genre or artist.</p><em>In the app →</em></span><span class="vbp-b"><span class="k">01 · in the app</span><p>Home opens with “How can we help set the tone for your day?” and a mood to pick.</p></span></span></button><button class="vbp-c" aria-pressed="false"><span class="vbp-in"><span class="vbp-f"><span class="k">02</span><h4>Low friction</h4><p>One tap from mood to music. No search needed.</p><em>In the app →</em></span><span class="vbp-b"><span class="k">02 · in the app</span><p>Sign in with Google or Apple ID, then one tap from a mood to a playlist.</p></span></span></button><button class="vbp-c" aria-pressed="false"><span class="vbp-in"><span class="vbp-f"><span class="k">03</span><h4>Human language</h4><p>Labels like “Calm” and “Feel Your Way”, not “Low BPM”.</p><em>In the app →</em></span><span class="vbp-b"><span class="k">03 · in the app</span><p>“Feel Your Way” in Search and “Track Mood” in the player, not “Low BPM”.</p></span></span></button><button class="vbp-c" aria-pressed="false"><span class="vbp-in"><span class="vbp-f"><span class="k">04</span><h4>Private by default</h4><p>Mood history is personal data and stays with the listener.</p><em>In the app →</em></span><span class="vbp-b"><span class="k">04 · in the app</span><p>Mood history lives in the listener’s own Analytics tab.</p></span></span></button><button class="vbp-c" aria-pressed="false"><span class="vbp-in"><span class="vbp-f"><span class="k">05</span><h4>Feedback loop</h4><p>Small check-ins make the next recommendation better.</p><em>In the app →</em></span><span class="vbp-b"><span class="k">05 · in the app</span><p>A light “did this help?” at the end of a session tunes the next one.</p></span></span></button></div></div><div class="content"><div class="vb-sys reveal"><div class="vb-sw"><i style="background:#0a0a0a"></i><i style="background:#161616"></i><i style="background:#4877ae"></i></div><p><b>One decision colour.</b> Dark neutral surfaces keep the focus on artwork. A single blue, #4877AE, marks every primary action, so the next step is always obvious.</p></div></div><div class="content"><div class="stats reveal" style="--cols:5"><div><b>5</b><span>Main tabs</span></div><div><b>3</b><span>Sign-in paths</span></div><div><b>7</b><span>Home sections</span></div><div><b>8+</b><span>Analytics views</span></div><div><b>20+</b><span>Screens</span></div></div></div>
 </div></section>
-<section class="vbf" aria-label="Vibris brand"><div class="wrap vbf-g">
-  <figure class="vbf-sign reveal"><img src="../images/vibirs/sign.jpg" alt="Vibris logo on a lightbox sign" loading="lazy" width="2000" height="1500"></figure>
-  <div class="vbf-card reveal"><b>VIBRIS</b><p>Tune into your emotions.</p></div>
-  <div class="vbf-tags reveal"><span>Music player app</span><span>Mood tracker</span><span>Mental health guide</span></div>
-</div></section>
+<section class="vbg" aria-label="Vibris brand">
+  <div class="vbg-glow" aria-hidden="true"></div>
+  <div class="wrap vbg-top">
+    <span class="tiny">Tune into your emotions</span>
+    <div class="vbg-tags"><span>Music player app</span><span>Mood tracker</span><span>Mental health guide</span></div>
+  </div>
+  <div class="vbg-stage">
+    <figure class="vbg-card reveal"><img src="../images/vibirs/sign.jpg" alt="Vibris logo on a lightbox sign" loading="lazy" width="2000" height="1500"></figure>
+    <figure class="vbg-card vbg-kv reveal"><img src="../images/vibirs/keyvisual-1200.jpg" alt="" loading="lazy" width="1200" height="800"></figure>
+  </div>
+  <h2 class="vbg-word" aria-label="Vibris"><span>V</span><span>I</span><span>B</span><span>R</span><span>I</span><span>S</span></h2>
+  <div class="vbg-mq" aria-hidden="true"><div><span style="--m:#3b5a8f">Calm</span><i>✦</i><span style="--m:#bfe9f0">Happy</span><i>✦</i><span style="--m:#e8f6f8">Motivated</span><i>✦</i><span style="--m:#5b82e6">Energetic</span><i>✦</i><span style="--m:#2a3f73">Romantic</span><i>✦</i><span style="--m:#3b5a8f">Calm</span><i>✦</i><span style="--m:#bfe9f0">Happy</span><i>✦</i><span style="--m:#e8f6f8">Motivated</span><i>✦</i><span style="--m:#5b82e6">Energetic</span><i>✦</i><span style="--m:#2a3f73">Romantic</span><i>✦</i></div></div>
+</section>
 <nav class="wrap pn" aria-label="More projects"><a class="pn-p" href="betask.html"><span class="tiny">Previous project</span><span class="t">BeTask Employee Portal</span><span class="ar" aria-hidden="true">←</span></a><a class="pn-n" href="lexia.html"><span class="tiny">Next project</span><span class="t">Lexia</span><span class="ar" aria-hidden="true">→</span></a></nav>
 </main>
 <footer class="wrap end tiny"><span>© 2026 Thanapoom Puchat</span><a href="../index.html#work">All work</a></footer>

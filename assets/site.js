@@ -1309,3 +1309,26 @@
     r.value = 50; set(50);
   }); });
 })();
+
+/* Vibris: double diamond, flip cards, grand finale */
+(function () {
+  var dia = document.querySelector('.vbd-dia');
+  if (dia) {
+    var bs = [].slice.call(dia.querySelectorAll('button')), ps = [].slice.call(document.querySelectorAll('.vbd-panels article'));
+    var pick = function (i) { dia.dataset.s = i; bs.forEach(function (b) { b.classList.toggle('on', b.dataset.s === String(i)); }); ps.forEach(function (a) { a.hidden = a.dataset.s !== String(i); }); };
+    bs.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.s); }); });
+    pick('0');
+  }
+  [].forEach.call(document.querySelectorAll('.vbp-c'), function (c) { c.addEventListener('click', function () { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
+  var g = document.querySelector('.vbg'); if (!g) return;
+  var moods = ['#4877ae', '#3b5a8f', '#5b82e6', '#bfe9f0', '#2a3f73'], k = 0;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) g.classList.add('on'); }); }, { threshold: .25 }).observe(g); else g.classList.add('on');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { k = (k + 1) % moods.length; g.style.setProperty('--mc', moods[k]); }, 2200);
+  var cards = g.querySelectorAll('.vbg-card');
+  g.addEventListener('pointermove', function (e) {
+    var r = g.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    g.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); g.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    [].forEach.call(cards, function (c) { c.style.setProperty('--rx', ((x - .5) * 16).toFixed(2)); c.style.setProperty('--ry', ((.5 - y) * 10).toFixed(2)); });
+  });
+  g.addEventListener('pointerleave', function () { [].forEach.call(cards, function (c) { c.style.setProperty('--rx', 0); c.style.setProperty('--ry', 0); }); });
+})();
