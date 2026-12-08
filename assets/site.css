@@ -2599,3 +2599,7 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .cb-word small{margin-bottom:clamp(30px,4.6vw,72px)}
 @media (max-width:700px){.cb-mark,.cb-photo{height:auto;aspect-ratio:4/3}.cb-word small{margin:0}}
 @media (min-width:701px){.cb-word small{align-self:center;margin:0;transform:translateY(clamp(16px,2.2vw,34px))}}
+.cb-word b{font-weight:500;letter-spacing:-.035em}
+.cb-word em{color:inherit;font-weight:300}
+.cb-word small{font-weight:500}
+.cb-word .cb-logo{width:clamp(60px,7.6vw,110px)}
