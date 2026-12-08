@@ -2523,3 +2523,4 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 @media (max-width:600px){.bar nav a.nav-cv{padding:6px 11px}}
 @media (max-width:600px){.bar nav{gap:14px;align-items:center}.bar nav a.nav-cv{padding:6px 10px}.bar nav a.nav-cv span{display:none}}
 @media (max-width:380px){.bar .wrap>a:first-child{font-size:10px;letter-spacing:.08em}}
+.gm-how{margin:8px 0 0;font:400 11px/1.4 var(--mono);color:var(--accent)}
