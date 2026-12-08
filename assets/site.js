@@ -1294,3 +1294,18 @@
   [].forEach.call(m.querySelectorAll('.fx-c'), function (th) { th.addEventListener('mouseenter', function () { clear(); m.classList.add('dim'); th.classList.add('hl'); [].forEach.call(m.querySelectorAll('td[data-c="' + th.dataset.c + '"]'), function (td) { td.classList.add('hl'); }); }); });
   m.addEventListener('mouseleave', clear);
 })();
+
+/* Vibris: wireframe -> hi-fi compare */
+(function () {
+  var ph = document.querySelector('.vbx-ph'); if (!ph) return;
+  var r = ph.querySelector('.vbx-r'), hf = ph.querySelector('.vbx-hf'), wf = ph.querySelector('.vbx-wf img');
+  var tabs = [].slice.call(document.querySelectorAll('.vbx-tabs button')), notes = [].slice.call(document.querySelectorAll('.vbx-notes'));
+  function set(v) { ph.style.setProperty('--p', v + '%'); }
+  r.addEventListener('input', function () { ph.closest('.vbx-g').classList.add('touched'); set(r.value); });
+  tabs.forEach(function (b) { b.addEventListener('click', function () {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t === b ? 'true' : 'false'); });
+    hf.src = '../images/vibirs/hf-' + b.dataset.k + '.png'; wf.src = '../images/vibirs/wf-' + b.dataset.k + '.png';
+    notes.forEach(function (n) { n.hidden = n.dataset.k !== b.dataset.k; });
+    r.value = 50; set(50);
+  }); });
+})();
