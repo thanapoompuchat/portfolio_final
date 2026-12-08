@@ -1223,3 +1223,31 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis && !reduce) raf = requestAnimationFrame(draw); }).observe(hero);
   draw(performance.now());
 })();
+
+/* BeTask: research wireframe tabs + dashboard hotspots */
+(function () {
+  var pain = document.querySelector('.bt-pain'), wf = document.querySelector('.bt-wf');
+  if (pain && wf) {
+    var caps = { overload: 'Too many widgets competing', nav: 'Long, zig-zag trips through the menu', buried: 'The key task hidden in the noise', dated: 'An old look that felt untrustworthy' };
+    var tabs = [].slice.call(pain.querySelectorAll('button')), cap = wf.querySelector('.wf-cap'), auto = null, idx = 0;
+    function pick(b) { tabs.forEach(function (t) { t.setAttribute('aria-selected', t === b ? 'true' : 'false'); }); wf.dataset.p = b.dataset.p; cap.textContent = caps[b.dataset.p]; idx = tabs.indexOf(b); }
+    function stop() { if (auto) { clearInterval(auto); auto = null; } }
+    tabs.forEach(function (b) { b.addEventListener('click', function () { stop(); pick(b); }); b.addEventListener('mouseenter', function () { stop(); pick(b); }); b.addEventListener('focus', function () { pick(b); }); });
+    pick(tabs[0]);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && auto === null && !pain.dataset.touched) { auto = setInterval(function () { pick(tabs[(idx + 1) % tabs.length]); }, 2600); } else if (!e.isIntersecting) stop(); }); }, { threshold: .4 }).observe(wf);
+      pain.addEventListener('pointerdown', function () { pain.dataset.touched = 1; });
+      pain.addEventListener('mouseenter', function () { pain.dataset.touched = 1; });
+    }
+  }
+  var bd = document.querySelector('.bd'), key = document.querySelector('.bd-key');
+  if (bd && key) {
+    var pins = [].slice.call(bd.querySelectorAll('.bd-pin')), items = [].slice.call(key.querySelectorAll('li'));
+    function show(n) { bd.dataset.h = n; pins.forEach(function (p) { p.classList.toggle('on', p.dataset.n === n); }); items.forEach(function (li) { li.classList.toggle('on', li.dataset.n === n); }); }
+    pins.forEach(function (p) { p.addEventListener('click', function () { show(p.dataset.n); }); p.addEventListener('mouseenter', function () { show(p.dataset.n); }); });
+    items.forEach(function (li) { li.addEventListener('click', function () { show(li.dataset.n); }); li.addEventListener('mouseenter', function () { show(li.dataset.n); }); });
+    show('1');
+    var t = bd.querySelector('.bd-time');
+    if (t) { var tick = function () { var d = new Date(); t.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }; tick(); setInterval(tick, 15000); }
+  }
+})();
