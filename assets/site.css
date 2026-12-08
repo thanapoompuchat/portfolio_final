@@ -2603,3 +2603,4 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .cb-word em{color:inherit;font-weight:300}
 .cb-word small{font-weight:500}
 .cb-word .cb-logo{width:clamp(60px,7.6vw,110px)}
+.cb-photo svg{stroke:#dcfff8;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
