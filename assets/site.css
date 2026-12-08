@@ -2936,3 +2936,36 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 @keyframes vbgm { to { transform: translateX(-50%); } }
 @media (max-width: 760px) { .vbg-card:first-child { left: 4%; width: 62%; } .vbg-kv { right: 3%; top: 34%; width: 66%; } .vbg-stage { height: 92vw; } }
 @media (prefers-reduced-motion: reduce) { .vbg-word span, .vbg-mq > div { animation: none; } }
+
+/* Vibris finale: water mock with WebGL ripples */
+.vbw { position: relative; overflow: hidden; height: clamp(640px, 72vw, 1080px); margin-top: 60px; background: #05070b; color: #eaf2ff; container-type: size; isolation: isolate; }
+.vbw-box { position: absolute; left: 50%; top: 50%; width: max(100cqw, 133.334cqh); aspect-ratio: 4/3; transform: translate(-50%,-50%); }
+.vbw-img, .vbw-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vbw-img { object-fit: cover; transform: scale(1.04); transition: transform 2.4s cubic-bezier(.2,.8,.2,1); }
+.vbw.on .vbw-img { transform: none; }
+.vbw-gl { opacity: 0; transition: opacity .8s; }
+.vbw.gl .vbw-gl { opacity: 1; }
+.vbw-shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 40%, rgba(3,5,9,.75) 100%), linear-gradient(transparent 60%, rgba(3,5,9,.85)); }
+.vbw-ui { position: absolute; inset: 0; pointer-events: none; padding: clamp(24px,4vw,56px); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; }
+.vbw-tl { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: rgba(234,242,255,.75); }
+.vbw-hint { opacity: .6; }
+.vbw-bl { grid-row: 3; align-self: end; }
+.vbw-word { margin: 0; font-size: clamp(64px,11vw,190px); line-height: .85; font-weight: 300; letter-spacing: .18em; color: transparent; -webkit-text-stroke: 1px rgba(234,242,255,.85); background: linear-gradient(180deg, rgba(234,242,255,.95), rgba(120,170,230,.25)); -webkit-background-clip: text; background-clip: text; text-shadow: 0 0 40px rgba(110,170,240,.25); }
+.vbw-bl p { margin: 18px 0 0; max-width: 28ch; color: rgba(234,242,255,.75); font-size: 16px; }
+.vbw-moods { grid-row: 3; grid-column: 2; align-self: end; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; justify-items: end; }
+.vbw-moods li { font-size: clamp(18px,1.8vw,26px); letter-spacing: .04em; color: rgba(234,242,255,.55); padding: 2px 0; position: relative; transition: color .4s; }
+.vbw-moods li::after { content: ""; position: absolute; right: 0; bottom: 0; height: 1px; width: 100%; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s; }
+.vbw-moods li.on { color: #fff; } .vbw-moods li.on::after { transform: none; }
+.vbw-moods.reveal li { opacity: 0; transform: translateX(16px); transition: opacity .8s, transform .8s, color .4s; transition-delay: calc(var(--d) * 90ms); }
+.vbw-moods.reveal.in li { opacity: 1; transform: none; }
+@media (max-width: 760px) {
+  .vbw { height: 150vw; }
+  .vbw-box { width: max(100cqw, 133.334cqh); }
+  .vbw-ui { grid-template-columns: 1fr; }
+  .vbw-hint { display: none; }
+  .vbw-moods { grid-column: 1; grid-row: 2; align-self: start; justify-items: start; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .vbw-moods li { font-size: 14px; }
+  .vbw-word { letter-spacing: .1em; }
+  .vbw-bl p { font-size: 14px; }
+}
+@media (min-width: 761px) { .vbw-word { font-size: clamp(56px,6.6vw,128px); letter-spacing: .14em; } }
