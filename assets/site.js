@@ -1513,6 +1513,9 @@
   var box = sec.querySelector('.vbw-box'), bar = sec.querySelector('.vbw-bar');
   var t = .493, playing = false, raf = 0, last = 0, beatAt = 0, beatN = 0, BEAT = 60 / 95;
   var ac = null, master = null, nodes = [];
+  var ly = sec.querySelector('.vbw-ly ol'), lyLi = ly ? ly.children : [], lyN = lyLi.length, lyI = 1, lyT = 0, LY = BEAT * 3, userPaused = false;
+  function lyric() { if (!ly) return; ly.style.setProperty('--i', lyI); for (var k = 0; k < lyN; k++) lyLi[k].className = k === lyI ? 'on' : (Math.abs(k - lyI) === 1 ? 'nb' : ''); }
+  lyric();
   function audioOn() {
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     if (!ac) {
@@ -1534,19 +1537,23 @@
   function tick(now) {
     if (!playing) return;
     var dt = last ? (now - last) / 1000 : 0; last = now;
-    t += dt / 236; if (t >= 1) t = 0;
+    t += dt / 48; if (t >= 1) t = 0;
     bar.style.setProperty('--t', (t * 100).toFixed(2) + '%');
     beatAt += dt;
     if (beatAt >= BEAT) { beatAt -= BEAT; var p = ring[beatN++ % ring.length]; ripple(p[0], p[1]); }
     var lv = Math.pow(1 - beatAt / BEAT, 3); sec.style.setProperty('--lv', lv.toFixed(3));
+    lyT += dt; if (lyT >= LY) { lyT = 0; lyI = (lyI + 1) % lyN; lyric(); }
     raf = requestAnimationFrame(tick);
   }
   function set(on) {
     playing = on; btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); sec.classList.toggle('playing', on);
-    if (on) { audioOn(); last = 0; beatAt = BEAT; raf = requestAnimationFrame(tick); } else { audioOff(); cancelAnimationFrame(raf); sec.style.setProperty('--lv', 0); }
+    if (on) { if (gest) audioOn(); last = 0; beatAt = BEAT; raf = requestAnimationFrame(tick); } else { audioOff(); cancelAnimationFrame(raf); sec.style.setProperty('--lv', 0); }
   }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); set(!playing); });
+  var gest = false;
+  function g1() { if (gest) return; gest = true; if (playing) audioOn(); }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, g1, { once: true, passive: true }); });
+  btn.addEventListener('click', function (e) { e.stopPropagation(); gest = true; userPaused = playing; set(!playing); });
   btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting && playing) set(false); }); }).observe(sec);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= .45) { if (!playing && !userPaused && !matchMedia('(prefers-reduced-motion: reduce)').matches) set(true); } else if (e.intersectionRatio < .2 && playing) set(false); }); }, { threshold: [0, .2, .45] }).observe(sec);
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) set(false); });
 })();
