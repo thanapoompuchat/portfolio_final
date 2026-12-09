@@ -2531,7 +2531,7 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 @media (max-width:700px){.ai-hero{aspect-ratio:4/3;border-radius:16px}}
 
 /* CultureAI · testers + what's next */
-.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ptq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pt-c{position:relative;padding:18px 18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:border-color .25s,transform .25s}
 .pt-c:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-2px)}
 .pt-n{font:500 11px/1 var(--mono);color:var(--accent)}
@@ -2543,8 +2543,8 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .nx-c b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
 .nx-c b::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--accent)}
 .nx-c p{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
-@media (max-width:860px){.pt{grid-template-columns:1fr 1fr}.nx{grid-template-columns:1fr}.nx-c+.nx-c{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:18px}}
-@media (max-width:520px){.pt{grid-template-columns:1fr}}
+@media (max-width:860px){.ptq{grid-template-columns:1fr 1fr}.nx{grid-template-columns:1fr}.nx-c+.nx-c{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:18px}}
+@media (max-width:520px){.ptq{grid-template-columns:1fr}}
 .paper-go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:11px 18px;border-radius:999px;background:var(--accent);color:var(--on-accent,#000);font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s,filter .2s}
 .paper-go:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .paper-go span{transition:transform .2s}.paper-go:hover span{transform:translate(2px,-2px)}
