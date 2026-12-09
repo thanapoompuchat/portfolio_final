@@ -3380,3 +3380,18 @@ button.lx-btn:active{transform:scale(.97)}
 .lx-id-ty{grid-column:2}
 @media (max-width:860px){.lx-id-ty{grid-column:auto}}
 .lx-hero-ph{right:-1%;bottom:-2%}
+
+/* Vibris finale: play / pause on the phone */
+.vbw-play { all: unset; box-sizing: border-box; position: absolute; z-index: 3; left: 47.79%; top: 73.11%; width: 2.625%; height: 3.39%; border: 2px solid rgba(255,255,255,.92); border-radius: 22%; background: #0b1c25; display: grid; place-items: center; cursor: pointer; transition: transform .2s, box-shadow .3s, background .3s; box-shadow: 0 0 0 0 rgba(140,200,255,.0); }
+.vbw-play svg { grid-area: 1/1; width: 62%; height: 62%; transition: opacity .2s, transform .2s; }
+.vbw-play .pa { opacity: 0; transform: scale(.6); }
+.vbw-play[aria-pressed="true"] .pl { opacity: 0; transform: scale(.6); }
+.vbw-play[aria-pressed="true"] .pa { opacity: 1; transform: none; }
+.vbw-play:hover { transform: scale(1.08); background: #12303e; }
+.vbw-play:focus-visible { outline: 2px solid #9cc6ff; outline-offset: 3px; }
+.vbw:not(.playing) .vbw-play { animation: vbwHint 2.4s ease-in-out infinite; }
+@keyframes vbwHint { 0%,100% { box-shadow: 0 0 0 0 rgba(156,198,255,.55); } 60% { box-shadow: 0 0 0 14px rgba(156,198,255,0); } }
+.vbw.playing .vbw-play { box-shadow: 0 0 calc(10px + var(--lv, 0) * 26px) rgba(140,200,255,calc(.25 + var(--lv, 0) * .5)); }
+.vbw-bar { position: absolute; z-index: 3; left: 40.5%; top: 70.11%; width: 17.42%; height: .5%; border-radius: 9px; background: rgb(113,120,130); overflow: hidden; pointer-events: none; }
+.vbw-bar i { position: absolute; inset: 0; width: var(--t, 49.3%); background: #fbfcfb; border-radius: inherit; }
+.vbw-box { pointer-events: auto; }
