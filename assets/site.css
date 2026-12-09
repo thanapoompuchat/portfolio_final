@@ -2823,8 +2823,8 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .vbx-stage { display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: center; width: 100%; }
 .vbx-ph { grid-column: 2; position: relative; width: min(340px,78vw); aspect-ratio: 393/852; border-radius: 44px; overflow: hidden; background: #111; box-shadow: 0 0 0 10px #1b1b1f, 0 0 0 11px #3a3a40, 0 50px 90px -30px rgba(0,0,0,.7); touch-action: pan-y; }
 .vbx-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.vbx-wf { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
-.vbx-l { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.vbx-wf { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--vp)) 0 0); }
+.vbx-l { position: absolute; top: 0; bottom: 0; left: var(--vp); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
 .vbx-l i { position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: var(--accent); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
 .vbx-l i::before { content: "‹ ›"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 16px; font-weight: 700; letter-spacing: 2px; }
 .vbx-tag { position: absolute; top: 58px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 99px; pointer-events: none; transition: opacity .2s; }
@@ -2836,8 +2836,8 @@ html.cur-view .fcard, html.cur-view .fcard *, html.cur-view .item, html.cur-view
 .vbx-notes li::before { counter-increment: vbx; content: counter(vbx); position: absolute; left: 14px; top: 14px; font: 500 12px/1.5 "JetBrains Mono", monospace; color: var(--accent); }
 .vbx-notes { counter-reset: vbx; }
 .vbx-g.in:not(.touched) .vbx-ph { animation: vbxh 1.6s .4s cubic-bezier(.3,.7,.3,1); }
-@keyframes vbxh { 0% { --p: 50%; } 35% { --p: 85%; } 70% { --p: 15%; } 100% { --p: 50%; } }
-@property --p { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@keyframes vbxh { 0% { --vp: 50%; } 35% { --vp: 85%; } 70% { --vp: 15%; } 100% { --vp: 50%; } }
+@property --vp { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 @media (max-width: 900px) { .vbx-stage { grid-template-columns: 1fr; justify-items: center; } .vbx-ph, .vbx-notes { grid-column: 1; } }
 
 .vbf { padding: clamp(60px,8vw,110px) 0 20px; }
