@@ -1506,3 +1506,47 @@
     on(s, 'click', function () { try { navigator.clipboard.writeText(s.dataset.hex); } catch (e) {} s.classList.add('cp'); setTimeout(function () { s.classList.remove('cp'); }, 1200); });
   });
 })();
+
+/* Vibris finale: play / pause — progress runs, ripples pulse on the beat, soft generated pad (no real track) */
+(function () {
+  var sec = document.querySelector('.vbw'), btn = sec && sec.querySelector('.vbw-play'); if (!btn) return;
+  var box = sec.querySelector('.vbw-box'), bar = sec.querySelector('.vbw-bar');
+  var t = .493, playing = false, raf = 0, last = 0, beatAt = 0, beatN = 0, BEAT = 60 / 95;
+  var ac = null, master = null, nodes = [];
+  function audioOn() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!ac) {
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0;
+      var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = .4;
+      lp.connect(master); master.connect(ac.destination);
+      [110, 164.81, 220.5, 261.63, 329.2].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain(); o.type = i % 2 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = (i - 2) * 4;
+        g.gain.value = [.5, .3, .22, .16, .1][i]; o.connect(g); g.connect(lp); o.start(); nodes.push(o);
+      });
+      var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 1 / BEAT; lg.gain.value = 320; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+    }
+    if (ac.state === 'suspended') ac.resume();
+    master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(.07, ac.currentTime, .6);
+  }
+  function audioOff() { if (ac) { master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(0, ac.currentTime, .25); } }
+  function ripple(x, y, s) { var r = box.getBoundingClientRect(); sec.dispatchEvent(new PointerEvent('pointerdown', { clientX: r.left + x * r.width, clientY: r.top + y * r.height, bubbles: true })); }
+  var ring = [[.36, .3], [.64, .34], [.66, .7], [.34, .74], [.5, .14], [.5, .9]];
+  function tick(now) {
+    if (!playing) return;
+    var dt = last ? (now - last) / 1000 : 0; last = now;
+    t += dt / 236; if (t >= 1) t = 0;
+    bar.style.setProperty('--t', (t * 100).toFixed(2) + '%');
+    beatAt += dt;
+    if (beatAt >= BEAT) { beatAt -= BEAT; var p = ring[beatN++ % ring.length]; ripple(p[0], p[1]); }
+    var lv = Math.pow(1 - beatAt / BEAT, 3); sec.style.setProperty('--lv', lv.toFixed(3));
+    raf = requestAnimationFrame(tick);
+  }
+  function set(on) {
+    playing = on; btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play'); sec.classList.toggle('playing', on);
+    if (on) { audioOn(); last = 0; beatAt = BEAT; raf = requestAnimationFrame(tick); } else { audioOff(); cancelAnimationFrame(raf); sec.style.setProperty('--lv', 0); }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); set(!playing); });
+  btn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting && playing) set(false); }); }).observe(sec);
+  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) set(false); });
+})();
