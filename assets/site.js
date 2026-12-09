@@ -1383,3 +1383,126 @@
     (function f() { if (sec._vis !== false) { g.uniform1f(uT, now()); g.uniform4fv(uD, drops); g.uniform1f(uA, 4 / 3); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); } requestAnimationFrame(f); })();
   }
 })();
+
+/* Lexia: lawyer filter chips, design-thinking tabs, compare slider, examiner sync, transfer wizard, palette copy */
+(function () {
+  if (!document.querySelector('.lx-page')) return;
+  function on(el, ev, fn) { el && el.addEventListener(ev, fn); }
+  // lawyer filter chips (every list screen)
+  document.querySelectorAll('.lx-list').forEach(function (s) {
+    var cards = s.querySelectorAll('.lx-lc'), cnt = s.querySelector('.lx-cnt');
+    s.querySelectorAll('.lx-chip').forEach(function (c) {
+      on(c, 'click', function () {
+        s.querySelectorAll('.lx-chip').forEach(function (x) { x.classList.toggle('on', x === c); });
+        var f = c.dataset.f, n = 0;
+        cards.forEach(function (k) { var hit = f === 'all' || k.dataset.t.split(' ').indexOf(f) > -1; k.classList.toggle('dim', !hit); if (hit) n++; });
+        if (cnt) cnt.textContent = f === 'all' ? 'พบ 15,481 คน' : 'แสดง ' + n + ' จาก 6 คนในหน้านี้';
+      });
+    });
+  });
+  // design thinking tabs + role flows
+  var dt = document.querySelector('.lx-dt');
+  if (dt) {
+    dt.querySelectorAll('.lx-dt-t button').forEach(function (b) {
+      on(b, 'click', function () {
+        dt.querySelectorAll('.lx-dt-t button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        dt.querySelectorAll('.lx-dt-p').forEach(function (p) { var o = p.dataset.p === b.dataset.p; p.hidden = !o; p.classList.toggle('on', o); });
+      });
+    });
+    dt.querySelectorAll('.lx-rsw button').forEach(function (b) {
+      on(b, 'click', function () {
+        dt.querySelectorAll('.lx-rsw button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        dt.querySelectorAll('.lx-flow').forEach(function (f) { f.hidden = f.dataset.r !== b.dataset.r; });
+      });
+    });
+    dt.querySelectorAll('.lx-flow li').forEach(function (li, i, all) { li.style.setProperty('--i', Array.prototype.indexOf.call(li.parentNode.children, li)); });
+  }
+  // compare slider
+  var cw = document.querySelector('.lx-cmp-w');
+  if (cw) {
+    var cmp = cw.querySelector('.lx-cmp'), r = cw.querySelector('.lx-cmp-r');
+    on(r, 'input', function () { cmp.style.setProperty('--p', r.value + '%'); });
+    cw.querySelectorAll('.lx-cmp-t button').forEach(function (b) {
+      on(b, 'click', function () {
+        cw.querySelectorAll('.lx-cmp-t button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        cw.querySelectorAll('[data-k]').forEach(function (el) { if (el.tagName !== 'BUTTON') el.hidden = el.dataset.k !== b.dataset.k; });
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
+  }
+  // examiner <-> creator
+  var ex = document.querySelector('.lx-ex');
+  if (ex) {
+    var last = ex.querySelector('.lx-tl-last'), why = ex.querySelector('.lx-tl-why'), badge = ex.querySelector('.lx-mc .lx-badge');
+    var reason = 'ข้อมูลผู้สร้างสรรค์ไม่ครบ';
+    ex.querySelectorAll('.lx-rs button').forEach(function (b) {
+      on(b, 'click', function () { ex.querySelectorAll('.lx-rs button').forEach(function (x) { x.classList.toggle('on', x === b); }); reason = b.textContent; });
+    });
+    ex.querySelectorAll('[data-act]').forEach(function (b) {
+      on(b, 'click', function () {
+        var a = b.dataset.act;
+        ex.dataset.s = a === 'reset' ? 'wait' : a;
+        if (a === 'ok') { badge.textContent = 'จดแจ้งเรียบร้อย'; last.textContent = 'อนุมัติแล้ว'; why.textContent = 'โอนหรือแชร์ผลงานได้แล้ว'; }
+        else if (a === 'rej') { badge.textContent = 'ไม่อนุมัติ'; last.textContent = 'ไม่อนุมัติ'; why.textContent = 'เหตุผล: ' + reason; }
+        else { badge.textContent = 'กำลังตรวจสอบ'; last.textContent = 'รอผลการตรวจ'; why.textContent = 'โดยปกติ 3–5 วันทำการ'; }
+        ex.classList.remove('flash'); void ex.offsetWidth; if (a !== 'reset') ex.classList.add('flash');
+      });
+    });
+  }
+  // transfer wizard
+  var wz = document.querySelector('.lx-wz');
+  if (wz) {
+    var st = { from: 'บุคคลธรรมดา', fromName: 'นายภาคิน ใจดี', to: 'นิติบุคคล', toName: 'บริษัท ฝนพรำ จำกัด', scope: 'ทั้งหมด', types: ['ภาพวาด'], work: 'ภาพประกอบชุด “ฤดูฝน” จำนวน 12 ภาพ', pay: '45,000' };
+    var i = 0, prev = {};
+    var S = [
+      { h: 'ผู้โอนเป็นบุคคลประเภทใด', o: ['from', [['บุคคลธรรมดา', 'เจ้าของผลงานเป็นบุคคล'], ['นิติบุคคล', 'บริษัท ห้างหุ้นส่วน หรือองค์กร']]], f: [['fromName', function () { return st.from === 'นิติบุคคล' ? 'ชื่อนิติบุคคลของผู้โอน' : 'ชื่อ-นามสกุลของผู้โอน'; }]] },
+      { h: 'ผู้รับโอนเป็นบุคคลประเภทใด', o: ['to', [['บุคคลธรรมดา', 'รับโอนในนามบุคคล'], ['นิติบุคคล', 'รับโอนในนามบริษัทหรือองค์กร']]], f: [['toName', function () { return st.to === 'นิติบุคคล' ? 'ชื่อนิติบุคคลของผู้รับโอน' : 'ชื่อ-นามสกุลของผู้รับโอน'; }]] },
+      { h: 'ผู้โอนจะโอนลิขสิทธิ์ให้ผู้รับโอนอย่างไร', o: ['scope', [['ทั้งหมด', 'โอนสิทธิ์ทุกอย่างในผลงาน'], ['บางส่วน', 'เช่น เฉพาะการพิมพ์ลงสินค้า']]] },
+      { h: 'ประเภทของลิขสิทธิ์', m: ['types', [['ภาพวาด', 'Painting / Illustration'], ['ภาพถ่าย', 'Photograph'], ['ภาพประกอบในสื่อสิ่งพิมพ์', 'Printed illustration'], ['อื่น ๆ', 'ระบุเพิ่มเติม']]] },
+      { h: 'รายละเอียดของงานที่จะโอน', f: [['work', function () { return 'อธิบายผลงานให้ระบุได้ชัดเจน'; }]] },
+      { h: 'ค่าตอบแทนที่ผู้รับโอนจะชำระ', f: [['pay', function () { return 'จำนวนเงิน (บาท)'; }]] }
+    ];
+    var q = wz.querySelector('.lx-wz-b'), n = wz.querySelector('.lx-wz-n'), bar = wz.querySelector('.lx-wz-bar i'), doc = wz.querySelector('.lx-wz-dc');
+    var back = wz.querySelector('[data-w=back]'), next = wz.querySelector('[data-w=next]');
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function v(k, upto) { if (i < upto - 1) return '<span class="bl">____</span>'; var val = Array.isArray(st[k]) ? st[k].join(', ') : st[k]; var cls = prev[k] !== val ? ' class="nw"' : ''; return '<b' + cls + '>' + esc(val || '—') + '</b>'; }
+    function drawDoc() {
+      var d = i >= 6 ? 6 : i;
+      doc.innerHTML =
+        '<p>สัญญานี้ทำขึ้นระหว่าง ' + v('fromName', 1) + ' (' + v('from', 1) + ') ซึ่งต่อไปเรียกว่า “ผู้โอน” กับ ' + v('toName', 2) + ' (' + v('to', 2) + ') ซึ่งต่อไปเรียกว่า “ผู้รับโอน”</p>' +
+        '<p>ข้อ 1. ผู้โอนเป็นเจ้าของลิขสิทธิ์ในงานประเภท ' + v('types', 4) + ' ได้แก่ ' + v('work', 5) + '</p>' +
+        '<p>ข้อ 2. ผู้โอนตกลงโอนลิขสิทธิ์ในงานดังกล่าว' + v('scope', 3) + 'ให้แก่ผู้รับโอน</p>' +
+        '<p>ข้อ 3. ผู้รับโอนตกลงชำระค่าตอบแทนเป็นเงิน ' + v('pay', 6) + ' บาท ให้แก่ผู้โอน</p>';
+      ['from', 'fromName', 'to', 'toName', 'scope', 'types', 'work', 'pay'].forEach(function (k) { prev[k] = Array.isArray(st[k]) ? st[k].join(', ') : st[k]; });
+    }
+    function draw() {
+      bar.style.setProperty('--w', Math.round((Math.min(i, 6) + 1) / 7 * 100) + '%');
+      back.disabled = i === 0;
+      if (i >= S.length) {
+        n.textContent = 'เสร็จแล้ว';
+        q.innerHTML = '<div class="lx-wz-done"><i><svg class="lx-i" aria-hidden="true"><use href="#i-check"/></svg></i><h4>ร่างสัญญาพร้อมแล้ว</h4><p class="lx-fl" style="margin:0">ขั้นต่อไป: ส่งให้ทนายตรวจ หรือชำระเงินและลงนามออนไลน์</p></div>';
+        next.textContent = 'เริ่มใหม่'; drawDoc(); return;
+      }
+      var s = S[i]; n.textContent = 'ขั้นตอนที่ ' + (i + 1) + ' จาก ' + S.length; next.textContent = i === S.length - 1 ? 'สร้างสัญญา' : 'ถัดไป';
+      var h = '<h4>' + s.h + '</h4>';
+      if (s.o) h += '<div class="lx-wz-o">' + s.o[1].map(function (o) { return '<button type="button" data-k="' + s.o[0] + '" data-v="' + o[0] + '" class="' + (st[s.o[0]] === o[0] ? 'on' : '') + '"><i></i><span><b>' + o[0] + '</b><small>' + o[1] + '</small></span></button>'; }).join('') + '</div>';
+      if (s.m) h += '<div class="lx-wz-o multi">' + s.m[1].map(function (o) { return '<button type="button" data-m="' + s.m[0] + '" data-v="' + o[0] + '" class="' + (st[s.m[0]].indexOf(o[0]) > -1 ? 'on' : '') + '"><i></i><span><b>' + o[0] + '</b><small>' + o[1] + '</small></span></button>'; }).join('') + '</div>';
+      if (s.f) h += '<div class="lx-wz-in" style="margin-top:' + (s.o ? 14 : 0) + 'px">' + s.f.map(function (f) { return '<label>' + f[1]() + '<input data-f="' + f[0] + '" value="' + esc(st[f[0]]) + '"></label>'; }).join('') + '</div>';
+      q.innerHTML = h; q.style.animation = 'none'; void q.offsetWidth; q.style.animation = '';
+      drawDoc();
+    }
+    on(q, 'click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.k) { st[b.dataset.k] = b.dataset.v; draw(); }
+      if (b.dataset.m) { var a = st[b.dataset.m], p = a.indexOf(b.dataset.v); if (p > -1) { if (a.length > 1) a.splice(p, 1); } else a.push(b.dataset.v); b.classList.toggle('on', a.indexOf(b.dataset.v) > -1); drawDoc(); }
+    });
+    on(q, 'input', function (e) { if (e.target.dataset.f) { st[e.target.dataset.f] = e.target.value; drawDoc(); } });
+    on(back, 'click', function () { if (i > 0) { i--; draw(); } });
+    on(next, 'click', function () { if (i >= S.length) i = 0; else i++; draw(); });
+    draw();
+  }
+  // palette copy
+  document.querySelectorAll('.lx-sw').forEach(function (s) {
+    on(s, 'click', function () { try { navigator.clipboard.writeText(s.dataset.hex); } catch (e) {} s.classList.add('cp'); setTimeout(function () { s.classList.remove('cp'); }, 1200); });
+  });
+})();
