@@ -1304,7 +1304,7 @@
   r.addEventListener('input', function () { ph.closest('.vbx-g').classList.add('touched'); set(r.value); });
   tabs.forEach(function (b) { b.addEventListener('click', function () {
     tabs.forEach(function (t) { t.setAttribute('aria-selected', t === b ? 'true' : 'false'); });
-    hf.src = '../images/vibirs/hf-' + b.dataset.k + '.png'; wf.src = '../images/vibirs/wf-' + b.dataset.k + '.png';
+    hf.src = '../images/vibris/hf-' + b.dataset.k + '.png'; wf.src = '../images/vibris/wf-' + b.dataset.k + '.png';
     notes.forEach(function (n) { n.hidden = n.dataset.k !== b.dataset.k; });
     r.value = 50; set(50);
   }); });
